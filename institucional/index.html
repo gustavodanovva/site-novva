@@ -63,9 +63,15 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 
 /* HERO */
 .hero{min-height:100svh;display:flex;align-items:flex-end;padding:8rem 0 4.5rem;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url(/images/hero-poster.jpg) center/cover;filter:saturate(.8)}
+.hero-bg{position:absolute;inset:0;background:#1B1915 url(img/hero-desk.jpg) center/cover}
+@media(max-width:800px){.hero-bg{background-image:url(img/hero-mob.jpg)}}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-bg::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,21,.55) 0%,rgba(27,25,21,.55) 35%,rgba(27,25,21,.96) 88%)}
+.hero-bg::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,25,21,.82) 0%,rgba(27,25,21,.45) 48%,rgba(27,25,21,.1) 100%),linear-gradient(180deg,rgba(27,25,21,.35) 0%,rgba(27,25,21,0) 25%,rgba(27,25,21,0) 55%,rgba(27,25,21,.92) 100%)}
+@media(max-width:800px){.hero-bg::after{background:linear-gradient(180deg,rgba(27,25,21,.45) 0%,rgba(27,25,21,.05) 22%,rgba(27,25,21,.15) 42%,rgba(27,25,21,.88) 68%,rgba(27,25,21,.97) 100%)}
+ .hero{padding:6rem 0 2.2rem}.hero h1{font-size:clamp(2.7rem,13vw,4rem);margin:1rem 0 1.1rem}
+ .hero-sub p{font-size:.98rem;line-height:1.5}.hero-kpis b{font-size:1.45rem}.hero-kpis span{font-size:.62rem}}
+.hero-bg video{opacity:0;transition:opacity 1.2s}.hero-bg video.on{opacity:1}
+.hero h1,.hero-sub p{text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero .wrap{position:relative;width:100%}
 .hero h1{font-size:clamp(3rem,9.5vw,8.6rem);margin:1.4rem 0 1.6rem}
 .hero h1 .it{color:var(--areia)}
@@ -73,10 +79,10 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 .hero-sub p{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--creme-70);max-width:52ch}
 .hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
 .hero-kpis div{padding:1.1rem 1rem 0 0}
-.hero-kpis b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.4rem);letter-spacing:-.02em}
+.hero-kpis b{display:block;white-space:nowrap;font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.4rem);letter-spacing:-.02em}
 .hero-kpis span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--creme-50)}
 .scroll-hint{position:absolute;right:var(--pad);bottom:2rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--creme-50)}
-@media(max-width:800px){.hero-sub{grid-template-columns:1fr;gap:2rem}.scroll-hint{display:none}}
+@media(max-width:1024px){.hero-sub{grid-template-columns:1fr;gap:2rem}.scroll-hint{display:none}}
 
 /* INTERLÚDIO EM VÍDEO */
 .inter{height:100svh;position:relative;overflow:hidden;background:var(--noite)}
@@ -298,7 +304,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <!-- HERO -->
 <section class="hero" id="topo">
-  <div class="hero-bg" id="heroBg"><video id="heroVid" autoplay muted loop playsinline preload="auto" poster="/images/hero-poster.jpg"></video></div>
+  <div class="hero-bg" id="heroBg"><video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-desk.jpg"></video></div>
   <div class="wrap">
     <div class="eyebrow rv">Apresentação institucional · Dezembro 2026</div>
     <h1 class="rv sp">Uma rede.<br><span class="it">Não</span> uma barbearia.</h1>
@@ -733,9 +739,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <script>
 (function(){
   // hero: vídeo certo por tela
-  var hv=document.getElementById('heroVid');
-  hv.src=matchMedia('(max-width:800px)').matches?'/videos/hero-mobile.mp4':'/videos/hero-desktop.mp4';
-  var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});
+  var hv=document.getElementById('heroVid'),mq=matchMedia('(max-width:800px)');
+  function setHero(){var m=mq.matches,src=m?'vid/hero-mob.mp4':'vid/hero-desk.mp4';
+    if(hv.getAttribute('src')===src)return;
+    hv.classList.remove('on');hv.poster=m?'img/hero-mob.jpg':'img/hero-desk.jpg';hv.setAttribute('src',src);
+    var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});}
+  hv.addEventListener('playing',function(){hv.classList.add('on');});
+  setHero();(mq.addEventListener?mq.addEventListener('change',setHero):mq.addListener(setHero));
 
   // vídeos sob demanda: carregam e tocam só quando aparecem
   var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
