@@ -51,11 +51,9 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);transition:background .4s,backdrop-filter .4s}
 .nav.solid{background:rgba(27,25,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
-.logo{display:inline-flex;flex-direction:column;border:1.5px solid var(--creme);border-top:none;padding:.15rem .55rem .3rem;line-height:.95;text-decoration:none;position:relative}
-.logo::before,.logo::after{content:"";position:absolute;top:0;height:1.5px;background:var(--creme)}
-.logo::before{left:0;width:.35rem}.logo::after{right:0;width:.35rem}
-.logo b{font-family:var(--fd);font-weight:200;font-size:1.05rem;letter-spacing:.06em}
-.logo strong{font-family:var(--fd);font-weight:800;font-size:.98rem;letter-spacing:.02em}
+.logo{display:block;line-height:0}
+.logo img{height:46px;width:auto}
+@media(max-width:800px){.logo img{height:38px}}
 .nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .nav ul a{text-decoration:none;opacity:.75;transition:opacity .3s}
 .nav ul a:hover{opacity:1}
@@ -67,7 +65,7 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 @media(max-width:800px){.hero-bg{background-image:url(img/hero-mob.jpg)}}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-bg::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,25,21,.82) 0%,rgba(27,25,21,.45) 48%,rgba(27,25,21,.1) 100%),linear-gradient(180deg,rgba(27,25,21,.35) 0%,rgba(27,25,21,0) 25%,rgba(27,25,21,0) 55%,rgba(27,25,21,.92) 100%)}
-@media(max-width:800px){.hero-bg::after{background:linear-gradient(180deg,rgba(27,25,21,.45) 0%,rgba(27,25,21,.05) 22%,rgba(27,25,21,.15) 42%,rgba(27,25,21,.88) 68%,rgba(27,25,21,.97) 100%)}
+@media(max-width:800px){.hero-bg::after{background:linear-gradient(180deg,rgba(27,25,21,.5) 0%,rgba(27,25,21,.2) 18%,rgba(27,25,21,.6) 34%,rgba(27,25,21,.9) 60%,rgba(27,25,21,.97) 100%)}
  .hero{padding:6rem 0 2.2rem}.hero h1{font-size:clamp(2.7rem,13vw,4rem);margin:1rem 0 1.1rem}
  .hero-sub p{font-size:.98rem;line-height:1.5}.hero-kpis b{font-size:1.45rem}.hero-kpis div>span{font-size:.62rem}}
 .hero-bg video{opacity:0;transition:opacity 1.2s}.hero-bg video.on{opacity:1}
@@ -275,10 +273,11 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 @media(max-width:900px){.rep{grid-template-columns:1fr}}
 
 /* FINAL */
-.final{min-height:90svh;display:flex;align-items:center;overflow:hidden}
+.final{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:7.5rem 0 4rem}
 .final .bg{position:absolute;inset:0;background:url(/images/detalhe-iluminacao-parede.jpg) center/cover;filter:saturate(.6)}
 .final .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,25,21,.97) 0%,rgba(27,25,21,.85) 55%,rgba(27,25,21,.6) 100%)}
 .final .wrap{position:relative}
+.final-logo{width:min(300px,62vw);height:auto;margin-bottom:2.6rem}
 .final h2{font-size:clamp(2.4rem,6.4vw,5.6rem);max-width:16ch}
 .contact{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--linha)}
 .contact div span{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--creme-50);margin-bottom:.3rem}
@@ -293,7 +292,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 
 <nav class="nav" id="nav">
-  <a class="logo" href="#topo" aria-label="Novva Barbearia"><b>NOVVA</b><strong>BARBEARIA</strong></a>
+  <a class="logo" href="#topo"><img src="img/logo-creme.png" alt="Novva Barbearia" width="900" height="401"></a>
   <ul>
     <li><a href="#numeros">Números</a></li>
     <li><a href="#recorrencia">Recorrência</a></li>
@@ -553,7 +552,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           <p>Recepcionista dedicada em cada loja. Todo cliente é recebido pelo nome e toma alguma coisa antes de sentar: café, cappuccino ou água. A recepção também é quem apresenta o clube e os pacotes.</p>
           <div class="facts"><div><b>100%</b><span>dos clientes recebem bebida</span></div><div><b>Seg–Sáb</b><span>das 8h30 às 20h10</span></div></div>
         </div>
-        <div class="img" style="background-image:url(/images/hero-poster.jpg)"><video data-src="/videos/hero-desktop.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="img" style="background-image:url(img/poster-recepcao.jpg)"><video data-src="vid/recepcao.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="step rv">
         <div class="n">02</div>
@@ -573,7 +572,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           <p>O barbeiro não lava cabelo. Uma auxiliar assume o lavatório com lavagem e massagem, spa capilar, terapia capilar e desondulação. É onde o cliente desacelera.</p>
           <div class="facts"><div><b>678</b><span>spas capilares (só Santa Rosália)</span></div><div><b>690</b><span>terapias capilares na rede</span></div></div>
         </div>
-        <div class="img" style="background-image:url(img/poster-lavatorio.jpg)"><video data-src="/videos/lavatorio.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="img" style="background-image:url(img/poster-lavatorio2.jpg)"><video data-src="vid/lavatorio.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="step rv">
         <div class="n">04</div>
@@ -675,6 +674,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="final" id="contato">
   <div class="bg"></div>
   <div class="wrap">
+    <img class="rv final-logo" src="img/logo-creme.png" alt="Novva Barbearia" width="900" height="401">
     <div class="eyebrow rv">Próximo capítulo</div>
     <h2 class="rv">Queremos levar a experiência Novva a <em>mais clientes.</em></h2>
     <p class="lead rv">E mudar a vida de mais colaboradores no caminho. Estamos prontos para a próxima unidade, com marca, operação, equipe e público que já nos acompanham.</p>
@@ -686,7 +686,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </div>
 </section>
 
-<footer><div class="wrap"><span>Novva Barbearia LTDA · Sorocaba/SP</span><span>Dados internos de gestão · janeiro a outubro de 2026, salvo indicação.</span></div></footer>
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:1rem"><img src="img/logo-creme.png" alt="" style="height:26px;width:auto;opacity:.7">Novva Barbearia LTDA · Sorocaba/SP</span><span>Dados internos de gestão · janeiro a outubro de 2026, salvo indicação.</span></div></footer>
 
 <script>
 (function(){
@@ -793,8 +793,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       var dist=function(){return track.scrollWidth-innerWidth+innerWidth*0.08;};
       var t=gsap.to(track,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:pin,start:'top top',end:function(){return '+='+dist();},pin:true,scrub:1,invalidateOnRefresh:true,
         onUpdate:function(st){document.getElementById('jbar').style.width=(st.progress*100)+'%';}}});
-      track.querySelectorAll('.step .img').forEach(function(im){
-        gsap.fromTo(im,{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',ease:'power2.out',scrollTrigger:{trigger:im,containerAnimation:t,start:'left 95%',end:'left 55%',scrub:true}});
+      track.querySelectorAll('.step .img video').forEach(function(v){
+        gsap.fromTo(v,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:v.parentNode,containerAnimation:t,start:'left right',end:'right left',scrub:true}});
       });
       return function(){document.body.classList.remove('hs-on');gsap.set(track,{x:0});};
     }
