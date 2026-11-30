@@ -69,7 +69,7 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 .hero-bg::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,25,21,.82) 0%,rgba(27,25,21,.45) 48%,rgba(27,25,21,.1) 100%),linear-gradient(180deg,rgba(27,25,21,.35) 0%,rgba(27,25,21,0) 25%,rgba(27,25,21,0) 55%,rgba(27,25,21,.92) 100%)}
 @media(max-width:800px){.hero-bg::after{background:linear-gradient(180deg,rgba(27,25,21,.45) 0%,rgba(27,25,21,.05) 22%,rgba(27,25,21,.15) 42%,rgba(27,25,21,.88) 68%,rgba(27,25,21,.97) 100%)}
  .hero{padding:6rem 0 2.2rem}.hero h1{font-size:clamp(2.7rem,13vw,4rem);margin:1rem 0 1.1rem}
- .hero-sub p{font-size:.98rem;line-height:1.5}.hero-kpis b{font-size:1.45rem}.hero-kpis span{font-size:.62rem}}
+ .hero-sub p{font-size:.98rem;line-height:1.5}.hero-kpis b{font-size:1.45rem}.hero-kpis div>span{font-size:.62rem}}
 .hero-bg video{opacity:0;transition:opacity 1.2s}.hero-bg video.on{opacity:1}
 .hero h1,.hero-sub p{text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero .wrap{position:relative;width:100%}
@@ -80,7 +80,7 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 .hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
 .hero-kpis div{padding:1.1rem 1rem 0 0}
 .hero-kpis b{display:block;white-space:nowrap;font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.4rem);letter-spacing:-.02em}
-.hero-kpis span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--creme-50)}
+.hero-kpis div>span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--creme-50)}
 .scroll-hint{position:absolute;right:var(--pad);bottom:2rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--creme-50)}
 @media(max-width:1024px){.hero-sub{grid-template-columns:1fr;gap:2rem}.scroll-hint{display:none}}
 
@@ -124,8 +124,10 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 .bign>div{padding:2.2rem 1.6rem 2.2rem 0;border-right:1px solid var(--linha)}
 .bign>div:last-child{border-right:none}
 .bign>div+div{padding-left:1.6rem}
-.num{font-family:var(--fd);font-weight:800;font-size:clamp(2.4rem,4.6vw,4.2rem);letter-spacing:-.035em;line-height:1;display:block}
-.num small{font-size:.45em;font-weight:600;letter-spacing:0;margin-left:.15em}
+.num{font-family:var(--fd);font-weight:800;font-size:clamp(2.1rem,3.4vw,3.3rem);letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.u{font-family:var(--fd);font-size:.4em;font-weight:600;letter-spacing:.01em;margin-left:.22em;opacity:.7}
+.u.up{margin:0 .22em 0 0;align-self:flex-start;margin-top:.28em}
+.hero-kpis b{display:flex!important;align-items:baseline;font-variant-numeric:tabular-nums}
 .lbl{display:block;margin-top:.7rem;font-size:.92rem;color:var(--creme-70);max-width:26ch}
 .light .lbl{color:rgba(42,39,34,.68)}
 .light .bign,.light .bign>div{border-color:rgba(42,39,34,.14)}
@@ -311,9 +313,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="hero-sub">
       <p class="rv">A Novva é a maior rede de barbearias premium de Sorocaba. Em seis anos saímos de uma loja aberta no meio da pandemia para três unidades, mais de 40 famílias vivendo do negócio e um modelo construído sobre recorrência, gestão por dados e uma experiência que o cliente volta para viver.</p>
       <div class="hero-kpis rv">
-        <div><b data-count="3.16" data-dec="2" data-pre="R$ " data-suf=" mi">R$ 3,16 mi</b><span>Jan–Out 2026</span></div>
-        <div><b data-count="1934">1.934</b><span>Atendimentos / mês</span></div>
-        <div><b data-count="70" data-suf="%">70%</b><span>Voltam no mês seguinte</span></div>
+        <div><b data-count="3.16" data-dec="2"><small class="u up">R$</small><span class="n">3,16</span><small class="u">mi</small></b><span>Jan–Out 2026</span></div>
+        <div><b data-count="1934"><span class="n">1.934</span></b><span>Atendimentos / mês</span></div>
+        <div><b data-count="70"><span class="n">70</span><small class="u">%</small></b><span>Voltam no mês seguinte</span></div>
       </div>
     </div>
   </div>
@@ -333,10 +335,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <p class="lead rv">De R$ 354 mil no primeiro ano (quatro meses de operação, em plena pandemia) para R$ 2,47 milhões em 2025. Em 2026, com dez meses fechados, já faturamos 28% a mais do que no ano inteiro anterior.</p>
 
     <div class="bign rv">
-      <div><span class="num" data-count="3.16" data-dec="2" data-pre="R$ " data-suf=" mi">R$ 3,16 mi</span><span class="lbl">faturados de janeiro a outubro de 2026</span></div>
-      <div><span class="num" data-count="48" data-suf="%">48%</span><span class="lbl">de crescimento médio ao ano entre 2021 e 2025</span></div>
-      <div><span class="num" data-count="99" data-pre="+" data-suf="%">+99%</span><span class="lbl">faturamento mensal de outubro contra janeiro de 2026</span></div>
-      <div><span class="num" data-count="434" data-pre="R$ " data-suf=" mil">R$ 434 mil</span><span class="lbl">faturamento da rede em outubro/2026</span></div>
+      <div><span class="num" data-count="3.16" data-dec="2"><small class="u up">R$</small><span class="n">3,16</span><small class="u">mi</small></span><span class="lbl">faturados de janeiro a outubro de 2026</span></div>
+      <div><span class="num" data-count="48"><span class="n">48</span><small class="u">%</small></span><span class="lbl">de crescimento médio ao ano entre 2021 e 2025</span></div>
+      <div><span class="num" data-count="99"><span class="n" data-p="+">+99</span><small class="u">%</small></span><span class="lbl">faturamento mensal de outubro contra janeiro de 2026</span></div>
+      <div><span class="num" data-count="434"><small class="u up">R$</small><span class="n">434</span><small class="u">mil</small></span><span class="lbl">faturamento da rede em outubro/2026</span></div>
     </div>
 
     <div class="chart-card rv" style="margin-top:4rem">
@@ -375,8 +377,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <h2 class="rv">A rede <em>dobrou</em> de tamanho em dez meses.</h2>
         <p class="lead rv">Janeiro fechou em R$ 218 mil. Outubro, em R$ 434 mil. O salto vem de duas frentes ao mesmo tempo: as lojas maduras seguem crescendo e a terceira unidade entrou já operando no nível das outras.</p>
         <div class="bign rv" style="grid-template-columns:1fr 1fr">
-          <div><span class="num" data-count="316" data-pre="R$ " data-suf=" mil">R$ 316 mil</span><span class="lbl">média mensal da rede em 2026</span></div>
-          <div><span class="num" data-count="443" data-pre="R$ " data-suf=" mil">R$ 443 mil</span><span class="lbl">recorde mensal (agosto/2026)</span></div>
+          <div><span class="num" data-count="316"><small class="u up">R$</small><span class="n">316</span><small class="u">mil</small></span><span class="lbl">média mensal da rede em 2026</span></div>
+          <div><span class="num" data-count="443"><small class="u up">R$</small><span class="n">443</span><small class="u">mil</small></span><span class="lbl">recorde mensal (agosto/2026)</span></div>
         </div>
       </div>
       <div class="chart-card rv">
@@ -407,10 +409,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     </div>
 
     <div class="bign rv" style="margin-top:4rem">
-      <div><span class="num" data-count="189" data-pre="R$ " data-suf=" mil">R$ 189 mil</span><span class="lbl">em assinaturas por mês (outubro/2026)</span></div>
-      <div><span class="num" data-count="848">848</span><span class="lbl">novas assinaturas vendidas em 2026</span></div>
-      <div><span class="num" data-count="55">55</span><span class="lbl">planos anuais pagos à vista, com 12 meses de uso garantido</span></div>
-      <div><span class="num" data-count="133" data-pre="R$ " data-suf=" mil">R$ 133 mil</span><span class="lbl">antecipados só em planos anuais</span></div>
+      <div><span class="num" data-count="189"><small class="u up">R$</small><span class="n">189</span><small class="u">mil</small></span><span class="lbl">em assinaturas por mês (outubro/2026)</span></div>
+      <div><span class="num" data-count="848"><span class="n">848</span></span><span class="lbl">novas assinaturas vendidas em 2026</span></div>
+      <div><span class="num" data-count="55"><span class="n">55</span></span><span class="lbl">planos anuais pagos à vista, com 12 meses de uso garantido</span></div>
+      <div><span class="num" data-count="133"><small class="u up">R$</small><span class="n">133</span><small class="u">mil</small></span><span class="lbl">antecipados só em planos anuais</span></div>
     </div>
 
     <div class="cards rv">
@@ -433,10 +435,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div class="ring rv"><div class="ring-wrap"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" data-p="0.72"/></svg><div class="ctr">72%</div></div><p>Taxa de retorno mensal no Campolim, com seis meses de casa</p></div>
     </div>
     <div class="bign rv">
-      <div><span class="num" data-count="95" data-suf="%">95%</span><span class="lbl">de satisfação na pesquisa pós-atendimento (média 2026)</span></div>
-      <div><span class="num" data-count="424">424</span><span class="lbl">avaliações no Google</span></div>
-      <div><span class="num">4,9<small>★</small></span><span class="lbl">nota no Google da Boa Vista; 4,8 na Santa Rosália</span></div>
-      <div><span class="num" data-count="224" data-pre="R$ ">R$ 224</span><span class="lbl">ticket médio da rede em outubro, contra R$ 145 em 2025</span></div>
+      <div><span class="num" data-count="95"><span class="n">95</span><small class="u">%</small></span><span class="lbl">de satisfação na pesquisa pós-atendimento (média 2026)</span></div>
+      <div><span class="num" data-count="424"><span class="n">424</span></span><span class="lbl">avaliações no Google</span></div>
+      <div><span class="num"><span class="n">4,9</span><small class="u">★</small></span><span class="lbl">nota no Google da Boa Vista; 4,8 na Santa Rosália</span></div>
+      <div><span class="num" data-count="224"><small class="u up">R$</small><span class="n">224</span></span><span class="lbl">ticket médio da rede em outubro, contra R$ 145 em 2025</span></div>
     </div>
   </div>
 </section>
@@ -448,10 +450,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <h2 class="rv">Quase <em>2 mil</em> homens por mês<br>atravessam nossas portas.</h2>
     <p class="lead rv">E não entram para ficar dez minutos. Cada visita reúne, em média, mais de três serviços. São clientes que voltam todo mês, com hora marcada, e passam um bom tempo dentro da loja.</p>
     <div class="bign rv">
-      <div><span class="num" data-count="16268">16.268</span><span class="lbl">atendimentos de janeiro a outubro de 2026</span></div>
-      <div><span class="num" data-count="53529">53.529</span><span class="lbl">serviços realizados no mesmo período</span></div>
-      <div><span class="num" data-count="6939">6.939</span><span class="lbl">serviços só em outubro/2026</span></div>
-      <div><span class="num" data-count="3.6" data-dec="1">3,6</span><span class="lbl">serviços por visita, em média (outubro)</span></div>
+      <div><span class="num" data-count="16268"><span class="n">16.268</span></span><span class="lbl">atendimentos de janeiro a outubro de 2026</span></div>
+      <div><span class="num" data-count="53529"><span class="n">53.529</span></span><span class="lbl">serviços realizados no mesmo período</span></div>
+      <div><span class="num" data-count="6939"><span class="n">6.939</span></span><span class="lbl">serviços só em outubro/2026</span></div>
+      <div><span class="num" data-count="3.6" data-dec="1"><span class="n">3,6</span></span><span class="lbl">serviços por visita, em média (outubro)</span></div>
     </div>
 
     <div class="units">
@@ -651,10 +653,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div><h4>Rituais de cultura</h4><p>Reunião mensal de resultados, calibragem quinzenal e avaliação individual de cultura e performance.</p></div>
     </div>
     <div class="bign rv">
-      <div><span class="num" data-count="40" data-pre="+">+40</span><span class="lbl">famílias com sustento vindo da Novva</span></div>
-      <div><span class="num" data-count="3">3</span><span class="lbl">unidades em operação em Sorocaba</span></div>
-      <div><span class="num" data-count="6">6</span><span class="lbl">anos de história, completados em agosto/2026</span></div>
-      <div><span class="num" data-count="10">10</span><span class="lbl">unidades é a meta declarada da rede</span></div>
+      <div><span class="num" data-count="40"><span class="n" data-p="+">+40</span></span><span class="lbl">famílias com sustento vindo da Novva</span></div>
+      <div><span class="num" data-count="3"><span class="n">3</span></span><span class="lbl">unidades em operação em Sorocaba</span></div>
+      <div><span class="num" data-count="6"><span class="n">6</span></span><span class="lbl">anos de história, completados em agosto/2026</span></div>
+      <div><span class="num" data-count="10"><span class="n">10</span></span><span class="lbl">unidades é a meta declarada da rede</span></div>
     </div>
   </div>
 </section>
@@ -720,9 +722,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   document.querySelectorAll('.ring .fg').forEach(function(c){c.style.strokeDasharray=C;c.style.strokeDashoffset=C;});
 
   function fmt(n,dec){return n.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
-  function count(el){var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,D=1600;
+  function count(el){var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=null,D=1600,tgt=el.querySelector('.n')||el;
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){return;}
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e,dec)+suf;if(p<1)requestAnimationFrame(step);}
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),e=1-Math.pow(1-p,3);tgt.textContent=(tgt.dataset.p||'')+fmt(to*e,dec);if(p<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);}
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
