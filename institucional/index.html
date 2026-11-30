@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novva Barbearia — Apresentação Institucional</title>
+<meta name="description" content="Novva Barbearia: rede de barbearias premium em Sorocaba. Números, recorrência, jornada do cliente e trajetória.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="Novva Barbearia — Apresentação Institucional">
+<meta property="og:description" content="Uma rede de barbearias premium estruturada, recorrente e em expansão. Seis anos, três unidades, R$ 3,16 milhões em dez meses.">
+<meta property="og:image" content="https://www.novvabarbearia.com.br/images/unidade-santa-rosalia.jpg">
+<meta name="theme-color" content="#211E1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#F5EBDB;--argamassa:#E7E1D6;--areia:#D1C4A7;--salvia:#929B72;--verde:#6A764E;--verde-p:#5C6842;
+  --cimento:#8E8A82;--cimento-c:#B5B1A9;--carvalho:#D2A571;--noite:#1B1915;--noite-2:#24211C;--tinta:#2A2722;
+  --linha:rgba(245,235,219,.12);--creme-70:rgba(245,235,219,.72);--creme-50:rgba(245,235,219,.5);
+  --fd:"Archivo",sans-serif;--fs:"Fraunces",serif;--fq:"Quicksand",sans-serif;
+  --maxw:1280px;--pad:clamp(1.25rem,5vw,5rem);--ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fq);background:var(--noite);color:var(--creme);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--verde);color:var(--creme)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+section{position:relative}
+.eyebrow{font-family:var(--fq);font-weight:600;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--salvia);display:flex;align-items:center;gap:.9rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+h1,h2,h3{font-family:var(--fd);font-weight:800;letter-spacing:-.025em;line-height:.98}
+h2{font-size:clamp(2.2rem,5.4vw,4.6rem);margin:1.1rem 0 1.4rem}
+h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-spacing:-.01em}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--creme-70);max-width:62ch}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.light{background:var(--creme);color:var(--tinta)}
+.light .lead{color:rgba(42,39,34,.7)}
+.light .eyebrow{color:var(--verde)}
+.green{background:var(--verde-p)}
+.note{font-size:.78rem;color:var(--creme-50);margin-top:1.2rem}
+.light .note{color:rgba(42,39,34,.55)}
+
+/* reveal (conteúdo visível sem JS) */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(27,25,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.logo{display:inline-flex;flex-direction:column;border:1.5px solid var(--creme);border-top:none;padding:.15rem .55rem .3rem;line-height:.95;text-decoration:none;position:relative}
+.logo::before,.logo::after{content:"";position:absolute;top:0;height:1.5px;background:var(--creme)}
+.logo::before{left:0;width:.35rem}.logo::after{right:0;width:.35rem}
+.logo b{font-family:var(--fd);font-weight:200;font-size:1.05rem;letter-spacing:.06em}
+.logo strong{font-family:var(--fd);font-weight:800;font-size:.98rem;letter-spacing:.02em}
+.nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.nav ul a{text-decoration:none;opacity:.75;transition:opacity .3s}
+.nav ul a:hover{opacity:1}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:8rem 0 4.5rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(/images/hero-poster.jpg) center/cover;filter:saturate(.8)}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,21,.55) 0%,rgba(27,25,21,.55) 35%,rgba(27,25,21,.96) 88%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(3rem,9.5vw,8.6rem);margin:1.4rem 0 1.6rem}
+.hero h1 .it{color:var(--areia)}
+.hero-sub{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+.hero-sub p{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--creme-70);max-width:52ch}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
+.hero-kpis div{padding:1.1rem 1rem 0 0}
+.hero-kpis b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.4rem);letter-spacing:-.02em}
+.hero-kpis span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--creme-50)}
+.scroll-hint{position:absolute;right:var(--pad);bottom:2rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--creme-50)}
+@media(max-width:800px){.hero-sub{grid-template-columns:1fr;gap:2rem}.scroll-hint{display:none}}
+
+/* INTERLÚDIO EM VÍDEO */
+.inter{height:100svh;position:relative;overflow:hidden;background:var(--noite)}
+.inter .media{position:absolute;inset:0;clip-path:inset(0 0 0 0)}
+.inter video{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.inter .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,21,.25),rgba(27,25,21,.7))}
+.inter .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);z-index:2}
+.inter .txt h2{font-size:clamp(2.6rem,8vw,7.4rem);margin:0}
+.inter .txt p{margin-top:1.4rem;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--creme-70);max-width:52ch}
+.split{display:grid;grid-template-columns:minmax(260px,32vw) 1fr;min-height:100svh;background:var(--noite)}
+.split .vv{position:relative;overflow:hidden}
+.split .vv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .tt{display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad)}
+@media(max-width:800px){.split{grid-template-columns:1fr}.split .vv{height:70svh}}
+/* rolagem horizontal da jornada (só desktop, ativada via JS) */
+.hs-on .journey{display:flex;gap:0;width:max-content;margin-top:0}
+.hs-on .jpin{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hs-on .step{width:86vw;max-width:1250px;flex:none;grid-template-columns:90px 1fr 1.15fr;border:none;border-left:1px solid rgba(42,39,34,.14);padding:0 3.5vw;min-height:62svh}
+.hs-on .step:last-child{border-bottom:none}
+.hs-on .step .img{aspect-ratio:auto;height:62svh}
+.jprog{height:2px;background:rgba(42,39,34,.12);margin:2rem var(--pad) 0;position:relative;display:none}
+.jprog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--verde)}
+.hs-on .jprog{display:block}
+.step .img{position:relative;overflow:hidden;background-color:#cfc6b4}
+.step .img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.word{display:inline-block;overflow:hidden;vertical-align:top}
+.word>span{display:inline-block}
+
+/* MARQUEE */
+.marquee{background:var(--verde);color:var(--creme);overflow:hidden;white-space:nowrap;padding:1.05rem 0;border-block:1px solid rgba(0,0,0,.15)}
+.marquee .track{display:inline-flex;gap:3rem;animation:mq 38s linear infinite;font-family:var(--fd);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+.marquee .track span{display:inline-flex;align-items:center;gap:3rem}
+.marquee .track span::after{content:"✦";font-size:.7rem;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+/* BIG NUMBERS */
+.bign{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha);margin-top:3.5rem}
+.bign>div{padding:2.2rem 1.6rem 2.2rem 0;border-right:1px solid var(--linha)}
+.bign>div:last-child{border-right:none}
+.bign>div+div{padding-left:1.6rem}
+.num{font-family:var(--fd);font-weight:800;font-size:clamp(2.4rem,4.6vw,4.2rem);letter-spacing:-.035em;line-height:1;display:block}
+.num small{font-size:.45em;font-weight:600;letter-spacing:0;margin-left:.15em}
+.lbl{display:block;margin-top:.7rem;font-size:.92rem;color:var(--creme-70);max-width:26ch}
+.light .lbl{color:rgba(42,39,34,.68)}
+.light .bign,.light .bign>div{border-color:rgba(42,39,34,.14)}
+@media(max-width:900px){.bign{grid-template-columns:1fr 1fr}.bign>div{border-right:none;border-bottom:1px solid var(--linha);padding-left:0!important}.light .bign>div{border-color:rgba(42,39,34,.14)}}
+
+/* CHARTS */
+.chart-card{background:var(--noite-2);border:1px solid var(--linha);border-radius:4px;padding:clamp(1.3rem,3vw,2.4rem)}
+.light .chart-card{background:#fff;border-color:rgba(42,39,34,.1)}
+.chart-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:1.6rem}
+.chart-head h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.chart-head p{font-size:.85rem;color:var(--creme-50)}
+.light .chart-head p{color:rgba(42,39,34,.55)}
+.bars{display:flex;align-items:flex-end;gap:clamp(.4rem,1.6vw,1.4rem);height:340px;border-bottom:1px solid var(--linha);position:relative}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bar .col{width:100%;max-width:92px;background:var(--cimento);border-radius:3px 3px 0 0;height:var(--h);transform-origin:bottom;transition:transform 1.2s var(--ease)}
+.js .bars:not(.in) .col{transform:scaleY(0)}
+.bar.hl .col{background:linear-gradient(180deg,var(--carvalho),#b98a55)}
+.bar.mid .col{background:var(--salvia)}
+.bar .v{font-family:var(--fd);font-weight:700;font-size:clamp(.66rem,1.1vw,.92rem);margin-bottom:.45rem;white-space:nowrap}
+.bar .x{position:absolute;bottom:-1.8rem;font-size:.78rem;color:var(--creme-50);font-weight:600}
+.legend{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.8rem;color:var(--creme-70);margin-top:2.8rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.45rem;vertical-align:-1px}
+.stack{display:flex;align-items:flex-end;gap:clamp(.3rem,1vw,.9rem);height:300px;border-bottom:1px solid rgba(42,39,34,.15)}
+.stack .s{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.stack .s .pile{width:100%;max-width:64px;display:flex;flex-direction:column-reverse;height:var(--h);transform-origin:bottom;transition:transform 1.2s var(--ease)}
+.js .stack:not(.in) .pile{transform:scaleY(0)}
+.stack .s .pile i{display:block;width:100%}
+.stack .s .v{font-family:var(--fd);font-weight:700;font-size:clamp(.6rem,.95vw,.82rem);margin-bottom:.4rem;color:var(--tinta)}
+.stack .s .x{position:absolute;bottom:-1.7rem;font-size:.74rem;color:rgba(42,39,34,.55);font-weight:600;text-transform:capitalize}
+.c-sr{background:var(--verde-p)}.c-bv{background:var(--salvia)}.c-cp{background:var(--carvalho)}
+.light .legend{color:rgba(42,39,34,.7)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.two.top{align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+
+/* RECORRÊNCIA */
+.mix{height:64px;display:flex;border-radius:3px;overflow:hidden;margin:2rem 0 1rem}
+.mix div{display:flex;align-items:center;padding-left:1rem;font-family:var(--fd);font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden}
+@media(max-width:600px){.mix div{font-size:.62rem;padding-left:.4rem}}
+.mix-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:.86rem;color:rgba(42,39,34,.7)}
+.mix-legend b{display:block;font-family:var(--fd);font-size:1.3rem;color:var(--tinta)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(42,39,34,.12);border:1px solid rgba(42,39,34,.12);margin-top:3.5rem}
+.cards>div{background:var(--creme);padding:2rem 1.8rem}
+.cards h4{font-family:var(--fd);font-size:1.05rem;font-weight:700;margin:.9rem 0 .5rem}
+.cards p{font-size:.92rem;color:rgba(42,39,34,.7)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+/* RING */
+.ring-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.ring{text-align:center}
+.ring svg{width:min(190px,100%);height:auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--linha)}
+.ring .fg{stroke:var(--carvalho);stroke-linecap:round;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring .rv-num{font-family:var(--fd);font-weight:800;font-size:2.4rem;margin-top:-125px;height:125px;display:flex;align-items:flex-start;justify-content:center;padding-top:0}
+.ring p{font-size:.9rem;color:var(--creme-70);max-width:24ch;margin:.4rem auto 0}
+.ring-wrap{position:relative;display:inline-block}
+.ring-wrap .ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem)}
+@media(max-width:800px){.ring-row{grid-template-columns:1fr}}
+
+/* UNIDADES */
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+.unit{background:var(--noite-2);border:1px solid var(--linha);border-radius:4px;overflow:hidden}
+.unit .ph{aspect-ratio:4/3;background-size:cover;background-position:center;filter:saturate(.8)}
+.unit .bd{padding:1.6rem}
+.unit h3{font-size:1.5rem;font-weight:800}
+.unit .tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carvalho);font-weight:700}
+.unit dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1rem;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--linha)}
+.unit dt{font-size:.72rem;color:var(--creme-50);letter-spacing:.06em;text-transform:uppercase}
+.unit dd{font-family:var(--fd);font-weight:700;font-size:1.2rem}
+.unit .addr{font-size:.82rem;color:var(--creme-50);margin-top:.35rem}
+@media(max-width:900px){.units{grid-template-columns:1fr}}
+
+/* CASE CAMPOLIM */
+.ramp{position:relative;height:320px}
+.ramp svg{width:100%;height:100%;overflow:visible}
+.ramp .ln{fill:none;stroke:var(--carvalho);stroke-width:3;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s var(--ease)}
+.ramp.in .ln{stroke-dashoffset:0}
+.ramp .ar{fill:url(#rg);opacity:0;transition:opacity 1.6s .6s}
+.ramp.in .ar{opacity:1}
+.ramp text{font-family:var(--fd);font-size:13px;fill:var(--creme)}
+.ramp .tx{fill:var(--creme-50);font-family:var(--fq);font-size:12px;font-weight:600}
+.big-quote{font-family:var(--fs);font-style:italic;font-weight:300;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.2;color:var(--creme)}
+.big-quote b{font-family:var(--fd);font-style:normal;font-weight:800;color:var(--carvalho)}
+
+/* JORNADA */
+.journey{margin-top:4rem;display:grid;gap:0}
+.step{display:grid;grid-template-columns:110px 1fr 1.05fr;gap:clamp(1.2rem,3vw,3rem);padding:2.8rem 0;border-top:1px solid rgba(42,39,34,.14);align-items:center}
+.step:last-child{border-bottom:1px solid rgba(42,39,34,.14)}
+.step .n{font-family:var(--fd);font-weight:200;font-size:4.2rem;line-height:1;color:var(--verde)}
+.step h3{font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:800;margin-bottom:.4rem}
+.step .who{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--verde)}
+.step p{color:rgba(42,39,34,.72);margin-top:.8rem;max-width:48ch}
+.step .facts{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.step .facts div b{display:block;font-family:var(--fd);font-weight:800;font-size:1.55rem;color:var(--tinta)}
+.step .facts div span{font-size:.78rem;color:rgba(42,39,34,.6)}
+.step .img{aspect-ratio:16/11;background-size:cover;background-position:center;border-radius:3px}
+@media(max-width:900px){.step{grid-template-columns:1fr}.step .n{font-size:3rem}}
+.flow{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:2.4rem;font-family:var(--fd);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.flow span{padding:.6rem 1rem;border:1px solid rgba(42,39,34,.25);border-radius:999px}
+.flow i{font-style:normal;color:var(--verde)}
+
+/* TIMELINE */
+.tl{margin-top:4rem;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--linha)}
+.tl>div{padding-right:1.6rem;position:relative}
+.tl>div::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:var(--noite);border:2px solid var(--carvalho);margin-bottom:1.4rem;position:relative}
+.tl>div.fut::before{border-style:dashed;border-color:var(--salvia)}
+.tl .y{font-family:var(--fd);font-weight:800;font-size:2rem;letter-spacing:-.02em}
+.tl h4{font-family:var(--fd);font-weight:700;font-size:1rem;margin:.4rem 0}
+.tl p{font-size:.88rem;color:var(--creme-70)}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:2rem}.tl::before{display:none}}
+.photos2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.photos2 figure{position:relative}
+.photos2 .ph{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:3px;filter:grayscale(.2)}
+.photos2 figcaption{font-size:.76rem;color:var(--creme-50);margin-top:.5rem}
+
+/* VALORES */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(245,235,219,.15);margin-top:3rem}
+.vals>div{background:var(--verde-p);padding:2rem 1.6rem}
+.vals h4{font-family:var(--fd);font-weight:800;font-size:1.25rem;margin-bottom:.6rem}
+.vals p{font-size:.9rem;color:var(--creme-70)}
+.vals .k{font-family:var(--fs);font-style:italic;font-size:.95rem;color:var(--areia);margin-bottom:.9rem;display:block}
+@media(max-width:900px){.vals{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vals{grid-template-columns:1fr}}
+
+/* PESSOAS */
+.people{overflow:hidden}
+.people .mosaic{position:absolute;inset:0;background:url(img/equipe-mosaico.jpg) center/cover;opacity:.09;filter:grayscale(1) contrast(1.1)}
+.people .mosaic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0%,var(--noite) 78%)}
+.people .wrap{position:relative}
+.struct{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.struct>div{border:1px solid var(--linha);padding:1.5rem;border-radius:4px;background:rgba(27,25,21,.6);backdrop-filter:blur(4px)}
+.struct h4{font-family:var(--fd);font-weight:700;font-size:1.02rem;margin-bottom:.5rem}
+.struct p{font-size:.86rem;color:var(--creme-70)}
+@media(max-width:900px){.struct{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.struct{grid-template-columns:1fr}}
+
+/* REPUTAÇÃO */
+.stars{color:var(--carvalho);letter-spacing:.15em;font-size:1.1rem}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.rep>div{background:#fff;border:1px solid rgba(42,39,34,.1);padding:2rem;border-radius:4px}
+.rep b{font-family:var(--fd);font-weight:800;font-size:3rem;letter-spacing:-.03em;display:block;line-height:1}
+.rep span{font-size:.9rem;color:rgba(42,39,34,.65)}
+@media(max-width:900px){.rep{grid-template-columns:1fr}}
+
+/* FINAL */
+.final{min-height:90svh;display:flex;align-items:center;overflow:hidden}
+.final .bg{position:absolute;inset:0;background:url(/images/detalhe-iluminacao-parede.jpg) center/cover;filter:saturate(.6)}
+.final .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,25,21,.97) 0%,rgba(27,25,21,.85) 55%,rgba(27,25,21,.6) 100%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(2.4rem,6.4vw,5.6rem);max-width:16ch}
+.contact{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--linha)}
+.contact div span{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--creme-50);margin-bottom:.3rem}
+.contact div b{font-family:var(--fd);font-weight:700;font-size:1.15rem}
+.contact a{text-decoration:none;border-bottom:1px solid var(--carvalho)}
+footer{padding:2rem 0;border-top:1px solid var(--linha);font-size:.78rem;color:var(--creme-50)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media print{.nav,.scroll-hint,.marquee{display:none}.js .rv{opacity:1;transform:none}.js .bars .col,.js .stack .pile{transform:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#topo" aria-label="Novva Barbearia"><b>NOVVA</b><strong>BARBEARIA</strong></a>
+  <ul>
+    <li><a href="#numeros">Números</a></li>
+    <li><a href="#recorrencia">Recorrência</a></li>
+    <li><a href="#fluxo">Fluxo</a></li>
+    <li><a href="#jornada">Jornada</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="hero-bg" id="heroBg"><video id="heroVid" autoplay muted loop playsinline preload="auto" poster="/images/hero-poster.jpg"></video></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Apresentação institucional · Dezembro 2026</div>
+    <h1 class="rv sp">Uma rede.<br><span class="it">Não</span> uma barbearia.</h1>
+    <div class="hero-sub">
+      <p class="rv">A Novva é a maior rede de barbearias premium de Sorocaba. Em seis anos saímos de uma loja aberta no meio da pandemia para três unidades, mais de 40 famílias vivendo do negócio e um modelo construído sobre recorrência, gestão por dados e uma experiência que o cliente volta para viver.</p>
+      <div class="hero-kpis rv">
+        <div><b data-count="3.16" data-dec="2" data-pre="R$ " data-suf=" mi">R$ 3,16 mi</b><span>Jan–Out 2026</span></div>
+        <div><b data-count="1934">1.934</b><span>Atendimentos / mês</span></div>
+        <div><b data-count="70" data-suf="%">70%</b><span>Voltam no mês seguinte</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Role para ver os números</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 3,16 mi em 10 meses</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>70% de retorno</span><span>Você merece se cuidar mais</span>
+  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 3,16 mi em 10 meses</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>70% de retorno</span><span>Você merece se cuidar mais</span>
+</div></div>
+
+<!-- NÚMEROS -->
+<section class="sec" id="numeros">
+  <div class="wrap">
+    <div class="eyebrow rv">01 · Escala</div>
+    <h2 class="sp">Seis anos.<br><em>Sete vezes</em> maiores.</h2>
+    <p class="lead rv">De R$ 354 mil no primeiro ano (quatro meses de operação, em plena pandemia) para R$ 2,47 milhões em 2025. Em 2026, com dez meses fechados, já faturamos 28% a mais do que no ano inteiro anterior.</p>
+
+    <div class="bign rv">
+      <div><span class="num" data-count="3.16" data-dec="2" data-pre="R$ " data-suf=" mi">R$ 3,16 mi</span><span class="lbl">faturados de janeiro a outubro de 2026</span></div>
+      <div><span class="num" data-count="48" data-suf="%">48%</span><span class="lbl">de crescimento médio ao ano entre 2021 e 2025</span></div>
+      <div><span class="num" data-count="99" data-pre="+" data-suf="%">+99%</span><span class="lbl">faturamento mensal de outubro contra janeiro de 2026</span></div>
+      <div><span class="num" data-count="434" data-pre="R$ " data-suf=" mil">R$ 434 mil</span><span class="lbl">faturamento da rede em outubro/2026</span></div>
+    </div>
+
+    <div class="chart-card rv" style="margin-top:4rem">
+      <div class="chart-head"><h3>Evolução do faturamento anual</h3><p>Rede Novva · R$</p></div>
+      <div class="bars" id="annual">
+        <div class="bar" style="--h:11%"><span class="v">354 mil</span><div class="col"></div><span class="x">2020*</span></div>
+        <div class="bar" style="--h:16%"><span class="v">520 mil</span><div class="col"></div><span class="x">2021</span></div>
+        <div class="bar" style="--h:19%"><span class="v">605 mil</span><div class="col"></div><span class="x">2022</span></div>
+        <div class="bar mid" style="--h:33%"><span class="v">1,06 mi</span><div class="col"></div><span class="x">2023</span></div>
+        <div class="bar mid" style="--h:66%"><span class="v">2,11 mi</span><div class="col"></div><span class="x">2024</span></div>
+        <div class="bar mid" style="--h:77%"><span class="v">2,47 mi</span><div class="col"></div><span class="x">2025</span></div>
+        <div class="bar hl" style="--h:99%"><span class="v">3,16 mi</span><div class="col"></div><span class="x">2026 · 10m</span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--cimento)"></i>1 unidade</span><span><i style="background:var(--salvia)"></i>2 unidades</span><span><i style="background:var(--carvalho)"></i>3 unidades · 2026 só até outubro</span></div>
+      <p class="note">*2020: operação de 24/08 a 31/12. 2026: janeiro a outubro fechados; novembro e dezembro ainda não entram na conta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERLÚDIO A -->
+<section class="inter" id="interA">
+  <div class="media"><video data-src="/videos/experiencia.mp4" muted loop playsinline preload="none" poster="img/poster-experiencia.jpg"></video></div>
+  <div class="txt">
+    <div class="eyebrow" style="color:var(--areia)">O que a gente vende</div>
+    <h2 class="sp">Não vendemos corte.<br>Vendemos <em>pausa.</em></h2>
+    <p>Um ambiente pensado para o homem desacelerar. É por isso que ele volta, assina e traz quem ele gosta.</p>
+  </div>
+</section>
+
+<!-- MENSAL 2026 -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="two top">
+      <div>
+        <div class="eyebrow rv">02 · 2026 mês a mês</div>
+        <h2 class="rv">A rede <em>dobrou</em> de tamanho em dez meses.</h2>
+        <p class="lead rv">Janeiro fechou em R$ 218 mil. Outubro, em R$ 434 mil. O salto vem de duas frentes ao mesmo tempo: as lojas maduras seguem crescendo e a terceira unidade entrou já operando no nível das outras.</p>
+        <div class="bign rv" style="grid-template-columns:1fr 1fr">
+          <div><span class="num" data-count="316" data-pre="R$ " data-suf=" mil">R$ 316 mil</span><span class="lbl">média mensal da rede em 2026</span></div>
+          <div><span class="num" data-count="443" data-pre="R$ " data-suf=" mil">R$ 443 mil</span><span class="lbl">recorde mensal (agosto/2026)</span></div>
+        </div>
+      </div>
+      <div class="chart-card rv">
+        <div class="chart-head"><h3>Faturamento mensal por unidade</h3><p>2026 · R$ mil</p></div>
+        <div class="stack" id="monthly"></div>
+        <div class="legend"><span><i class="c-sr"></i>Santa Rosália</span><span><i class="c-bv"></i>Boa Vista</span><span><i class="c-cp"></i>Campolim (desde mai/26)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORRÊNCIA -->
+<section class="sec light" id="recorrencia" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">03 · Recorrência</div>
+    <h2 class="sp">Mais da metade do caixa<br>chega <em>antes</em> do cliente.</h2>
+    <p class="lead rv">O cliente Novva não aparece quando lembra: ele é assinante. 52% de tudo o que a rede fatura vem do clube de assinaturas. Somando pacotes pré-pagos, 62% da receita é recorrente ou antecipada. É isso que dá previsibilidade para crescer.</p>
+
+    <div class="mix rv" aria-label="Composição da receita 2026">
+      <div style="width:51.6%;background:var(--verde-p);color:var(--creme)">Assinaturas 52%</div>
+      <div style="width:10.2%;background:var(--salvia);color:var(--creme)">Pacotes 10%</div>
+      <div style="width:38.2%;background:var(--areia);color:var(--tinta)">Avulsos, extras e produtos 38%</div>
+    </div>
+    <div class="mix-legend rv">
+      <div><b>R$ 1,63 mi</b>em assinaturas (jan–out)</div>
+      <div><b>R$ 323 mil</b>em pacotes pré-pagos</div>
+      <div><b>R$ 1,21 mi</b>avulsos, serviços extras e produtos</div>
+    </div>
+
+    <div class="bign rv" style="margin-top:4rem">
+      <div><span class="num" data-count="189" data-pre="R$ " data-suf=" mil">R$ 189 mil</span><span class="lbl">em assinaturas por mês (outubro/2026)</span></div>
+      <div><span class="num" data-count="848">848</span><span class="lbl">novas assinaturas vendidas em 2026</span></div>
+      <div><span class="num" data-count="55">55</span><span class="lbl">planos anuais pagos à vista, com 12 meses de uso garantido</span></div>
+      <div><span class="num" data-count="133" data-pre="R$ " data-suf=" mil">R$ 133 mil</span><span class="lbl">antecipados só em planos anuais</span></div>
+    </div>
+
+    <div class="cards rv">
+      <div><span class="eyebrow">Clube</span><h4>Assinatura mensal</h4><p>Corte, barba ou combo com frequência livre. O cliente paga todo mês, no automático, e passa a ter a Novva na rotina.</p></div>
+      <div><span class="eyebrow">Pré-pago</span><h4>Pacotes de cuidado</h4><p>Sessões de terapia capilar, estética e tratamentos vendidas em pacote e usadas ao longo dos meses. Caixa hoje, visita amanhã.</p></div>
+      <div><span class="eyebrow">Novo · Dez/2026</span><h4>Anual Black</h4><p>Plano de R$ 9 mil por ano, com agenda exclusiva, serviços completos e clube de benefícios. Limitado a 10 membros por loja.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIDELIZAÇÃO -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow rv">04 · Fidelização</div>
+    <h2 class="sp">Quem vem, <em>volta.</em></h2>
+    <p class="lead rv">Medimos todo mês quantos clientes do mês anterior voltaram, por unidade e por profissional. Em todas as lojas, sete em cada dez retornam no mês seguinte.</p>
+    <div class="ring-row">
+      <div class="ring rv"><div class="ring-wrap"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" data-p="0.70"/></svg><div class="ctr">70%</div></div><p>Taxa de retorno mensal na Santa Rosália (outubro)</p></div>
+      <div class="ring rv"><div class="ring-wrap"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" data-p="0.74"/></svg><div class="ctr">74%</div></div><p>Taxa de retorno mensal na Boa Vista (outubro)</p></div>
+      <div class="ring rv"><div class="ring-wrap"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" data-p="0.72"/></svg><div class="ctr">72%</div></div><p>Taxa de retorno mensal no Campolim, com seis meses de casa</p></div>
+    </div>
+    <div class="bign rv">
+      <div><span class="num" data-count="95" data-suf="%">95%</span><span class="lbl">de satisfação na pesquisa pós-atendimento (média 2026)</span></div>
+      <div><span class="num" data-count="424">424</span><span class="lbl">avaliações no Google</span></div>
+      <div><span class="num">4,9<small>★</small></span><span class="lbl">nota no Google da Boa Vista; 4,8 na Santa Rosália</span></div>
+      <div><span class="num" data-count="224" data-pre="R$ ">R$ 224</span><span class="lbl">ticket médio da rede em outubro, contra R$ 145 em 2025</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO -->
+<section class="sec" id="fluxo" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">05 · Fluxo de pessoas</div>
+    <h2 class="rv">Quase <em>2 mil</em> homens por mês<br>atravessam nossas portas.</h2>
+    <p class="lead rv">E não entram para ficar dez minutos. Cada visita reúne, em média, mais de três serviços. São clientes que voltam todo mês, com hora marcada, e passam um bom tempo dentro da loja.</p>
+    <div class="bign rv">
+      <div><span class="num" data-count="16268">16.268</span><span class="lbl">atendimentos de janeiro a outubro de 2026</span></div>
+      <div><span class="num" data-count="53529">53.529</span><span class="lbl">serviços realizados no mesmo período</span></div>
+      <div><span class="num" data-count="6939">6.939</span><span class="lbl">serviços só em outubro/2026</span></div>
+      <div><span class="num" data-count="3.6" data-dec="1">3,6</span><span class="lbl">serviços por visita, em média (outubro)</span></div>
+    </div>
+
+    <div class="units">
+      <article class="unit rv">
+        <div class="ph" style="background-image:url(/images/unidade-santa-rosalia.jpg)"></div>
+        <div class="bd">
+          <span class="tag">Desde 2020 · Matriz</span>
+          <h3>Santa Rosália</h3>
+          <p class="addr">Av. Pereira da Silva, 803</p>
+          <dl>
+            <div><dt>Faturamento 2026</dt><dd>R$ 1,53 mi</dd></div>
+            <div><dt>Média mensal</dt><dd>R$ 153 mil</dd></div>
+            <div><dt>Atendimentos/mês</dt><dd>798</dd></div>
+            <div><dt>Retorno mensal</dt><dd>70%</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="unit rv">
+        <div class="ph" style="background-image:url(/images/unidade-boa-vista.jpg)"></div>
+        <div class="bd">
+          <span class="tag">Desde 2023 · Loja compacta</span>
+          <h3>Boa Vista</h3>
+          <p class="addr">R. Vinte e Oito de Outubro, 120 · Loja 5</p>
+          <dl>
+            <div><dt>Faturamento 2026</dt><dd>R$ 1,09 mi</dd></div>
+            <div><dt>Média mensal</dt><dd>R$ 109 mil</dd></div>
+            <div><dt>Atendimentos/mês</dt><dd>593</dd></div>
+            <div><dt>Retorno mensal</dt><dd>74%</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="unit rv">
+        <div class="ph" style="background-image:url(/images/unidade-campolim.jpg)"></div>
+        <div class="bd">
+          <span class="tag">Desde mai/2026</span>
+          <h3>Campolim</h3>
+          <p class="addr">Av. Gisele Constantino, 1238</p>
+          <dl>
+            <div><dt>Faturamento 2026</dt><dd>R$ 545 mil</dd></div>
+            <div><dt>Outubro</dt><dd>R$ 147 mil</dd></div>
+            <div><dt>Atendimentos/mês</dt><dd>563</dd></div>
+            <div><dt>Ticket médio</dt><dd>R$ 261</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <p class="note rv">Médias mensais de janeiro a outubro/2026; Campolim desde a inauguração, em 07/05/2026. Atendimentos e retorno: dados de outubro/2026.</p>
+  </div>
+</section>
+
+<!-- CASE CAMPOLIM -->
+<section class="sec green">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow rv" style="color:var(--areia)">06 · Modelo replicável</div>
+      <h2 class="sp">Uma loja nova<br>que nasce <em>madura.</em></h2>
+      <p class="big-quote rv">O Campolim passou de <b>R$ 100 mil</b> no terceiro mês e chegou a <b>R$ 147 mil</b> no sexto, já à frente da Boa Vista.</p>
+      <p class="lead rv" style="margin-top:1.6rem">Não foi sorte de ponto. A abertura levou junto o modelo inteiro: clube de assinaturas desde o primeiro dia, equipe formada pela cultura da casa, gestão por indicadores e a mesma jornada de atendimento. É esse pacote que viaja para cada nova unidade.</p>
+    </div>
+    <div class="chart-card rv" style="background:rgba(27,25,21,.35);border-color:rgba(245,235,219,.15)">
+      <div class="chart-head"><h3>Campolim: faturamento por mês de operação</h3><p>R$ mil · 2026</p></div>
+      <div class="ramp" id="ramp">
+        <svg viewBox="0 0 560 300" preserveAspectRatio="none">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2A571" stop-opacity=".45"/><stop offset="1" stop-color="#D2A571" stop-opacity="0"/></linearGradient></defs>
+          <g id="rampg"></g>
+        </svg>
+      </div>
+      <p class="note" style="color:rgba(245,235,219,.6)">Maio: inaugurado em 07/05, mês parcial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERLÚDIO B -->
+<section class="split">
+  <div class="vv"><video data-src="vid/barboterapia.mp4" muted loop playsinline preload="none" poster="img/poster-barbo.jpg"></video></div>
+  <div class="tt">
+    <div class="eyebrow rv" style="color:var(--areia)">Barboterapia Novva</div>
+    <h2 class="rv sp">Vapor de ozônio,<br>essência própria,<br><em>silêncio.</em></h2>
+    <p class="lead rv">Detalhes que o cliente não encontra em outro lugar da cidade e que fazem 1.488 homens pedirem a barboterapia de novo em 2026. Experiência é o que transforma um cliente avulso em assinante.</p>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section class="sec light" id="jornada">
+  <div class="wrap">
+    <div class="eyebrow rv">07 · Jornada do cliente</div>
+    <h2 class="sp">Cinco mãos cuidando<br>de <em>um mesmo</em> cliente.</h2>
+    <p class="lead rv">Na Novva o barbeiro não trabalha sozinho. Cada etapa tem um profissional dedicado, e a visita foi desenhada para que o cliente saia mais leve do que entrou. É por isso que o ticket sobe e a cadeira não esvazia.</p>
+    <div class="flow rv"><span>Recepção</span><i>→</i><span>Barbeiro</span><i>→</i><span>Lavatório</span><i>→</i><span>Manicure</span><i>→</i><span>Estética</span></div>
+
+    <div class="jpin" id="jpin"><div class="journey" id="journey">
+      <div class="step rv">
+        <div class="n">01</div>
+        <div>
+          <span class="who">Recepção</span>
+          <h3>O cuidado começa na porta.</h3>
+          <p>Recepcionista dedicada em cada loja. Todo cliente é recebido pelo nome e toma alguma coisa antes de sentar: café, cappuccino ou água. A recepção também é quem apresenta o clube e os pacotes.</p>
+          <div class="facts"><div><b>100%</b><span>dos clientes recebem bebida</span></div><div><b>Seg–Sáb</b><span>das 8h30 às 20h10</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(/images/hero-poster.jpg)"><video data-src="/videos/hero-desktop.mp4" muted loop playsinline preload="none"></video></div>
+      </div>
+      <div class="step rv">
+        <div class="n">02</div>
+        <div>
+          <span class="who">Barbeiro</span>
+          <h3>Corte e barba no centro da experiência.</h3>
+          <p>Barbeiros com carreira estruturada (barbeiro, barbeiro líder, supervisão) e comissão que cresce com a produção. Toda barba é feita com barboterapia: vapor de ozônio, essência exclusiva e massageador.</p>
+          <div class="facts"><div><b>53 mil</b><span>serviços em 2026</span></div><div><b>1.488</b><span>barboterapias em 2026</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(img/poster-corte.jpg)"><video data-src="/videos/corte.mp4" muted loop playsinline preload="none"></video></div>
+      </div>
+      <div class="step rv">
+        <div class="n">03</div>
+        <div>
+          <span class="who">Auxiliar de lavatório</span>
+          <h3>A pausa que o cliente não encontra em outro lugar.</h3>
+          <p>O barbeiro não lava cabelo. Uma auxiliar assume o lavatório com lavagem e massagem, spa capilar, terapia capilar e desondulação. É onde o cliente desacelera.</p>
+          <div class="facts"><div><b>678</b><span>spas capilares (só Santa Rosália)</span></div><div><b>690</b><span>terapias capilares na rede</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(img/poster-lavatorio.jpg)"><video data-src="/videos/lavatorio.mp4" muted loop playsinline preload="none"></video></div>
+      </div>
+      <div class="step rv">
+        <div class="n">04</div>
+        <div>
+          <span class="who">Manicure</span>
+          <h3>Mão e pé, enquanto ele está ali.</h3>
+          <p>Manicure e pedicure masculinas feitas na mesma visita, muitas vezes em paralelo ao corte. Um serviço que o homem raramente procura sozinho e que vira hábito quando está à mão.</p>
+          <div class="facts"><div><b>Na cadeira</b><span>sem sair do atendimento</span></div><div><b>3 lojas</b><span>com o serviço</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(img/manicure.jpg)"></div>
+      </div>
+      <div class="step rv">
+        <div class="n">05</div>
+        <div>
+          <span class="who">Estética</span>
+          <h3>Pele, sobrancelha e acabamento.</h3>
+          <p>Terapia facial, design de sobrancelha, depilação, camuflagem de fios e hidratação de barba. É a etapa que transforma um corte em um ritual completo de cuidado.</p>
+          <div class="facts"><div><b>5.466</b><span>sobrancelhas em 2026</span></div><div><b>3.215</b><span>depilações em 2026</span></div><div><b>R$ 313 mil</b><span>em serviços extras</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(img/terapia-facial.jpg);background-position:center 35%"></div>
+      </div>
+    </div><div class="jprog"><i id="jbar"></i></div></div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="sec" id="historia">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="eyebrow rv">08 · De onde viemos</div>
+        <h2 class="sp">Nasceu na pandemia.<br>Com as <em>próprias mãos.</em></h2>
+        <p class="lead rv">A Novva abriu em 24 de agosto de 2020, numa segunda-feira fria, no meio de uma pandemia. O dinheiro veio de empréstimos e cartão de crédito. Faltou recurso para a obra, e a família e os amigos dormiram quatro dias no canteiro para entregar a loja a tempo. Para muita gente parecia loucura. Para quem estava ali, era só o começo.</p>
+      </div>
+      <div class="photos2 rv">
+        <figure><div class="ph" style="background-image:url(img/sr-antes.jpg)"></div><figcaption>O ponto da Santa Rosália antes da obra, 2020</figcaption></figure>
+        <figure><div class="ph" style="background-image:url(img/obra.jpg)"></div><figcaption>A obra feita pela própria equipe</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tl rv">
+      <div><span class="y">2015</span><h4>O recomeço</h4><p>O fundador chega a Sorocaba e trabalha dois anos sem folga em um salão de bairro.</p></div>
+      <div><span class="y">2020</span><h4>Dia zero</h4><p>Em plena pandemia, nasce a Novva Santa Rosália.</p></div>
+      <div><span class="y">2023</span><h4>Segunda loja</h4><p>Boa Vista abre em novembro e vira rede.</p></div>
+      <div><span class="y">2026</span><h4>Terceira loja</h4><p>Campolim abre em maio. A rede passa de R$ 400 mil por mês.</p></div>
+      <div class="fut"><span class="y" style="color:var(--salvia)">2030</span><h4>Para onde vamos</h4><p>10 unidades, 100 pessoas e 5.000 clientes atendidos por mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="sec green">
+  <div class="wrap">
+    <div class="eyebrow rv" style="color:var(--areia)">09 · Cultura</div>
+    <h2 class="rv">Cuidamos juntos,<br><em>crescemos juntos.</em></h2>
+    <p class="lead rv">Nossa missão é quebrar o paradigma de que o homem não se cuida com frequência. Quatro valores guiam como contratamos, avaliamos e promovemos.</p>
+    <div class="vals rv">
+      <div><span class="k">a base</span><h4>Conexões humanas</h4><p>A gente não apenas atende, a gente encanta. Encantamento é 80% do serviço.</p></div>
+      <div><span class="k">o hábito</span><h4>Evolução constante</h4><p>Evoluir não é opcional. O nosso hoje sempre será melhor que ontem.</p></div>
+      <div><span class="k">a conduta</span><h4>Clareza total</h4><p>Jogamos limpo e falamos o que importa. Feedback é para melhorar, nunca é pessoal.</p></div>
+      <div><span class="k">o resultado</span><h4>Alta performance</h4><p>Não saímos de casa para entregar o mínimo. Juntos vamos muito mais longe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PESSOAS / ESTRUTURA -->
+<section class="sec people">
+  <div class="mosaic" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">10 · Estrutura</div>
+    <h2 class="sp">Mais de <em>40 famílias</em><br>vivem da Novva.</h2>
+    <p class="lead rv">Por trás de cada loja existe uma operação de rede: liderança por unidade, área administrativa central e um sistema de gestão próprio, desenvolvido internamente, que acompanha cada indicador em tempo real.</p>
+    <div class="struct rv">
+      <div><h4>Liderança por loja</h4><p>Supervisora e barbeiro líder em cada unidade, com plano de carreira da recepção até a gerência.</p></div>
+      <div><h4>Time central</h4><p>Gestão geral, administrativo e financeiro, marketing e sucesso do cliente atendendo as três lojas.</p></div>
+      <div><h4>Gestão por dados</h4><p>Sistema próprio com faturamento, recorrência, retorno e ticket por loja e por profissional, atualizado todos os dias.</p></div>
+      <div><h4>Rituais de cultura</h4><p>Reunião mensal de resultados, calibragem quinzenal e avaliação individual de cultura e performance.</p></div>
+    </div>
+    <div class="bign rv">
+      <div><span class="num" data-count="40" data-pre="+">+40</span><span class="lbl">famílias com sustento vindo da Novva</span></div>
+      <div><span class="num" data-count="3">3</span><span class="lbl">unidades em operação em Sorocaba</span></div>
+      <div><span class="num" data-count="6">6</span><span class="lbl">anos de história, completados em agosto/2026</span></div>
+      <div><span class="num" data-count="10">10</span><span class="lbl">unidades é a meta declarada da rede</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERLÚDIO C -->
+<section class="inter" id="interC">
+  <div class="media"><video data-src="/videos/corte.mp4" muted loop playsinline preload="none" poster="img/poster-corte.jpg"></video></div>
+  <div class="txt">
+    <div class="eyebrow" style="color:var(--areia)">Você merece se cuidar mais</div>
+    <h2 class="sp">7 em cada 10<br>clientes <em>voltam</em> todo mês.</h2>
+    <p>Esse é o público que a Novva leva para onde vai.</p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="contato">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Próximo capítulo</div>
+    <h2 class="rv">Queremos levar a experiência Novva a <em>mais clientes.</em></h2>
+    <p class="lead rv">E mudar a vida de mais colaboradores no caminho. Estamos prontos para a próxima unidade, com marca, operação, equipe e público que já nos acompanham.</p>
+    <div class="contact rv">
+      <div><span>Responsável</span><b>Gustavo Souza · Proprietário</b></div>
+      <div><span>E-mail</span><b><a href="mailto:gustavo@novvabarbearia.com.br">gustavo@novvabarbearia.com.br</a></b></div>
+      <div><span>Site</span><b><a href="https://www.novvabarbearia.com.br">novvabarbearia.com.br</a></b></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Novva Barbearia LTDA · Sorocaba/SP</span><span>Dados internos de gestão · janeiro a outubro de 2026, salvo indicação.</span></div></footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>60);
+},{passive:true});
+
+  // gráfico mensal empilhado
+  var M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out'];
+  var sr=[136.0,158.7,158.4,140.4,142.1,143.5,157.8,180.8,148.4,164.8],
+      bv=[82.6,96.6,98.5,98.7,104.5,101.0,121.8,151.6,109.5,122.4],
+      cp=[0,0,0,0,25.1,45.1,100.3,110.5,116.7,147.0];
+  var max=460,box=document.getElementById('monthly'),h='';
+  for(var i=0;i<M.length;i++){var t=sr[i]+bv[i]+cp[i];
+    h+='<div class="s"><span class="v">'+Math.round(t)+'</span><div class="pile" style="--h:'+(t/max*100)+'%">'+
+      '<i class="c-sr" style="height:'+(sr[i]/t*100)+'%"></i><i class="c-bv" style="height:'+(bv[i]/t*100)+'%"></i>'+
+      (cp[i]?'<i class="c-cp" style="height:'+(cp[i]/t*100)+'%"></i>':'')+'</div><span class="x">'+M[i]+'</span></div>';}
+  box.innerHTML=h;
+
+  // rampa Campolim
+  var R=[['mai',25.1],['jun',45.1],['jul',100.3],['ago',110.5],['set',116.7],['out',147.0]];
+  var W=560,H=300,pl=10,pr=40,pt=30,pb=30,mx=160,g='',pts=[];
+  R.forEach(function(r,i){var x=pl+i*(W-pl-pr)/(R.length-1),y=H-pb-(r[1]/mx)*(H-pt-pb);pts.push([x,y]);});
+  [50,100,150].forEach(function(v){var y=H-pb-(v/mx)*(H-pt-pb);g+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(245,235,219,.1)"/><text class="tx" x="'+(W-4)+'" y="'+(y-5)+'" text-anchor="end">'+v+'</text>';});
+  var d='M'+pts.map(function(p){return p.join(',')}).join(' L');
+  g+='<path class="ar" d="'+d+' L'+pts[pts.length-1][0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+' Z"/>';
+  g+='<path class="ln" d="'+d+'"/>';
+  pts.forEach(function(p,i){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#D2A571"/><text x="'+p[0]+'" y="'+(p[1]-13)+'" text-anchor="middle" font-weight="700">'+String(R[i][1]).replace('.',',')+'</text><text class="tx" x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle">'+(i+1)+'º mês · '+R[i][0]+'</text>';});
+  document.getElementById('rampg').innerHTML=g;
+
+  // anéis
+  var C=2*Math.PI*52;
+  document.querySelectorAll('.ring .fg').forEach(function(c){c.style.strokeDasharray=C;c.style.strokeDashoffset=C;});
+
+  function fmt(n,dec){return n.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function count(el){var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,D=1600;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){return;}
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e,dec)+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);}
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+    el.classList.add('in');
+    el.querySelectorAll&&el.querySelectorAll('[data-count]').forEach(count);
+    if(el.matches('[data-count]'))count(el);
+    el.querySelectorAll&&el.querySelectorAll('.fg').forEach(function(c){c.style.strokeDashoffset=C*(1-parseFloat(c.dataset.p));});
+    io.unobserve(el);});},{threshold:.18});
+  document.querySelectorAll('.rv,.bars,.stack,.ramp').forEach(function(el){io.observe(el);});
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  // hero: vídeo certo por tela
+  var hv=document.getElementById('heroVid');
+  hv.src=matchMedia('(max-width:800px)').matches?'/videos/hero-mobile.mp4':'/videos/hero-desktop.mp4';
+  var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});
+
+  // vídeos sob demanda: carregam e tocam só quando aparecem
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src;}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    else if(v.src){v.pause();}});},{rootMargin:'200px'});
+  document.querySelectorAll('video[data-src]').forEach(function(v){vio.observe(v);});
+
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // hero: vídeo afasta e escurece ao rolar
+  gsap.to('#heroBg',{scale:1.15,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .wrap',{yPercent:-18,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // títulos grandes: palavras sobem
+  document.querySelectorAll('.sp').forEach(function(h){
+    var html=h.innerHTML.split(/(<br>)/);
+    h.innerHTML=html.map(function(part){if(part==='<br>')return part;
+      var tmp=document.createElement('div');tmp.innerHTML=part;var out='';
+      tmp.childNodes.forEach(function(n){
+        if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(w){out+=/^\s+$/.test(w)||!w?w:'<span class="word"><span>'+w+'</span></span>';});}
+        else{out+='<span class="word"><span>'+n.outerHTML+'</span></span>';}
+      });return out;}).join('');
+    gsap.from(h.querySelectorAll('.word>span'),{yPercent:110,duration:1.1,ease:'power4.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 82%'}});
+  });
+
+  // interlúdios: a janela abre até tela cheia
+  document.querySelectorAll('.inter').forEach(function(sec){
+    var tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=120%',scrub:true,pin:true}});
+    tl.fromTo(sec.querySelector('.media'),{clipPath:'inset(18% 22% 18% 22% round 10px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'})
+      .fromTo(sec.querySelector('video'),{scale:1.25},{scale:1,ease:'none'},0)
+      .fromTo(sec.querySelector('.txt'),{opacity:.0,y:60},{opacity:1,y:0,ease:'none'},.15);
+  });
+
+  // split da barboterapia: vídeo com parallax
+  gsap.fromTo('.split video',{yPercent:-8,scale:1.15},{yPercent:8,scale:1.15,ease:'none',scrollTrigger:{trigger:'.split',start:'top bottom',end:'bottom top',scrub:true}});
+
+  // jornada em rolagem horizontal (desktop)
+  ScrollTrigger.matchMedia({
+    '(min-width:1000px)':function(){
+      document.body.classList.add('hs-on');
+      var track=document.getElementById('journey'),pin=document.getElementById('jpin');
+      var dist=function(){return track.scrollWidth-innerWidth+innerWidth*0.08;};
+      var t=gsap.to(track,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:pin,start:'top top',end:function(){return '+='+dist();},pin:true,scrub:1,invalidateOnRefresh:true,
+        onUpdate:function(st){document.getElementById('jbar').style.width=(st.progress*100)+'%';}}});
+      track.querySelectorAll('.step .img').forEach(function(im){
+        gsap.fromTo(im,{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',ease:'power2.out',scrollTrigger:{trigger:im,containerAnimation:t,start:'left 95%',end:'left 55%',scrub:true}});
+      });
+      return function(){document.body.classList.remove('hs-on');gsap.set(track,{x:0});};
+    }
+  });
+
+  // fotos das unidades: zoom suave
+  document.querySelectorAll('.unit .ph,.photos2 .ph').forEach(function(el){
+    gsap.fromTo(el,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  // fundo do final
+  gsap.fromTo('.final .bg',{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
+  addEventListener('load',function(){ScrollTrigger.refresh();});
+})();
+</script>
+</body>
+</html>
