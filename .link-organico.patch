@@ -1,0 +1,84 @@
+From 99b4bdc01f1865e60956363e08123cb732549b18 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 14:35:07 -0300
+Subject: [PATCH] Unidades: visita sem clique pago usa o link do site na bIA
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Quem chega às páginas das unidades sem gclid/gbraid/wbraid (Perfil da
+Empresa, busca orgânica, Instagram) passa a cair em /ir/site, e não mais
+em /ir/boavista, /ir/campolim ou /ir/santarosalia. Assim a origem
+'Google Ads' na bIA fica só com clique pago. Fluxo com gclid inalterado.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SXLJJT4SreJCBU4GUJP7Mc
+---
+ boavista.html     | 9 +++++++++
+ campolim.html     | 9 +++++++++
+ santarosalia.html | 9 +++++++++
+ 3 files changed, 27 insertions(+)
+
+diff --git a/boavista.html b/boavista.html
+index 111efba..b8245b2 100644
+--- a/boavista.html
++++ b/boavista.html
+@@ -208,6 +208,15 @@ footer a{border-bottom:1px solid var(--areia)}
+         Object.keys(repasse).forEach(function(k){ sessionStorage.setItem('trk_'+k, repasse[k]); });
+         keys.forEach(function(k){ if (!repasse[k]){ var v=sessionStorage.getItem('trk_'+k); if (v) repasse[k]=v; } });
+       } catch(e){}
++      // Sem identificador de clique pago, a visita e organica (Perfil da Empresa, busca, Instagram):
++      // manda para o link do site, para nao creditar a campanha do Google Ads
++      var pago = repasse.gclid || repasse.gbraid || repasse.wbraid || repasse.gad_source ||
++                 (repasse.utm_medium && /cpc|ppc|paid/i.test(repasse.utm_medium));
++      if (!pago) {
++        document.querySelectorAll('a[href*="biaresponde.com.br/ir/"]').forEach(function(a){
++          a.setAttribute('href', a.getAttribute('href').replace(/biaresponde\.com\.br\/ir\/[a-z0-9]+/i, 'biaresponde.com.br/ir/site'));
++        });
++      }
+       var extra = Object.keys(repasse).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(repasse[k]); }).join('&');
+       if (extra) {
+         document.querySelectorAll('a[href*="biaresponde.com.br"]').forEach(function(a){
+diff --git a/campolim.html b/campolim.html
+index f41c1d3..be231a2 100644
+--- a/campolim.html
++++ b/campolim.html
+@@ -208,6 +208,15 @@ footer a{border-bottom:1px solid var(--areia)}
+         Object.keys(repasse).forEach(function(k){ sessionStorage.setItem('trk_'+k, repasse[k]); });
+         keys.forEach(function(k){ if (!repasse[k]){ var v=sessionStorage.getItem('trk_'+k); if (v) repasse[k]=v; } });
+       } catch(e){}
++      // Sem identificador de clique pago, a visita e organica (Perfil da Empresa, busca, Instagram):
++      // manda para o link do site, para nao creditar a campanha do Google Ads
++      var pago = repasse.gclid || repasse.gbraid || repasse.wbraid || repasse.gad_source ||
++                 (repasse.utm_medium && /cpc|ppc|paid/i.test(repasse.utm_medium));
++      if (!pago) {
++        document.querySelectorAll('a[href*="biaresponde.com.br/ir/"]').forEach(function(a){
++          a.setAttribute('href', a.getAttribute('href').replace(/biaresponde\.com\.br\/ir\/[a-z0-9]+/i, 'biaresponde.com.br/ir/site'));
++        });
++      }
+       var extra = Object.keys(repasse).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(repasse[k]); }).join('&');
+       if (extra) {
+         document.querySelectorAll('a[href*="biaresponde.com.br"]').forEach(function(a){
+diff --git a/santarosalia.html b/santarosalia.html
+index e6dd97d..1641388 100644
+--- a/santarosalia.html
++++ b/santarosalia.html
+@@ -208,6 +208,15 @@ footer a{border-bottom:1px solid var(--areia)}
+         Object.keys(repasse).forEach(function(k){ sessionStorage.setItem('trk_'+k, repasse[k]); });
+         keys.forEach(function(k){ if (!repasse[k]){ var v=sessionStorage.getItem('trk_'+k); if (v) repasse[k]=v; } });
+       } catch(e){}
++      // Sem identificador de clique pago, a visita e organica (Perfil da Empresa, busca, Instagram):
++      // manda para o link do site, para nao creditar a campanha do Google Ads
++      var pago = repasse.gclid || repasse.gbraid || repasse.wbraid || repasse.gad_source ||
++                 (repasse.utm_medium && /cpc|ppc|paid/i.test(repasse.utm_medium));
++      if (!pago) {
++        document.querySelectorAll('a[href*="biaresponde.com.br/ir/"]').forEach(function(a){
++          a.setAttribute('href', a.getAttribute('href').replace(/biaresponde\.com\.br\/ir\/[a-z0-9]+/i, 'biaresponde.com.br/ir/site'));
++        });
++      }
+       var extra = Object.keys(repasse).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(repasse[k]); }).join('&');
+       if (extra) {
+         document.querySelectorAll('a[href*="biaresponde.com.br"]').forEach(function(a){
+-- 
+2.43.0
+
