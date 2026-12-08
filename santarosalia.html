@@ -208,6 +208,15 @@ footer a{border-bottom:1px solid var(--areia)}
         Object.keys(repasse).forEach(function(k){ sessionStorage.setItem('trk_'+k, repasse[k]); });
         keys.forEach(function(k){ if (!repasse[k]){ var v=sessionStorage.getItem('trk_'+k); if (v) repasse[k]=v; } });
       } catch(e){}
+      // Sem identificador de clique pago, a visita e organica (Perfil da Empresa, busca, Instagram):
+      // manda para o link do site, para nao creditar a campanha do Google Ads
+      var pago = repasse.gclid || repasse.gbraid || repasse.wbraid || repasse.gad_source ||
+                 (repasse.utm_medium && /cpc|ppc|paid/i.test(repasse.utm_medium));
+      if (!pago) {
+        document.querySelectorAll('a[href*="biaresponde.com.br/ir/"]').forEach(function(a){
+          a.setAttribute('href', a.getAttribute('href').replace(/biaresponde\.com\.br\/ir\/[a-z0-9]+/i, 'biaresponde.com.br/ir/site'));
+        });
+      }
       var extra = Object.keys(repasse).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(repasse[k]); }).join('&');
       if (extra) {
         document.querySelectorAll('a[href*="biaresponde.com.br"]').forEach(function(a){
