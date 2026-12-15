@@ -202,7 +202,7 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 @media(max-width:900px){.units{grid-template-columns:1fr}}
 
 /* CASE CAMPOLIM */
-.ramp{position:relative;height:320px}
+.ramp{position:relative;height:300px}
 .ramp svg{width:100%;height:100%;overflow:visible}
 .ramp .ln{fill:none;stroke:var(--carvalho);stroke-width:3;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s var(--ease)}
 .ramp.in .ln{stroke-dashoffset:0}
@@ -288,6 +288,31 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 footer{padding:2rem 0;border-top:1px solid var(--linha);font-size:.78rem;color:var(--creme-50)}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media print{.nav,.scroll-hint,.marquee{display:none}.js .rv{opacity:1;transform:none}.js .bars .col,.js .stack .pile{transform:none}section{break-inside:avoid}}
+/* AJUSTES MOBILE */
+.mix-legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.4rem;vertical-align:1px}
+.flow em{font-style:normal;font-weight:800;color:var(--verde);margin-right:.5rem}
+@media(max-width:700px){
+  .mix div{font-size:0;padding:0}
+  .mix{height:44px}
+  .mix-legend{grid-template-columns:1fr;gap:.9rem}
+  .mix-legend b{display:inline;font-size:1.15rem;margin-right:.35rem}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;letter-spacing:.08em;font-size:.74rem}
+  .flow i{display:none}
+  .flow span{text-align:left}
+  .step .facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .step .facts div:nth-child(3){grid-column:1/-1}
+  .hero-kpis div>span{letter-spacing:.06em}
+}
+@media(max-width:900px){
+  .tl{gap:0;padding-left:0}
+  .tl>div{display:grid;grid-template-columns:34px 1fr;column-gap:.9rem;padding:0 0 2rem 0;position:relative}
+  .tl>div::before{grid-row:1/span 3;margin:.55rem 0 0;align-self:start}
+  .tl>div::after{content:"";position:absolute;left:9px;top:2.1rem;bottom:0;width:1px;background:var(--linha)}
+  .tl>div:last-child::after{display:none}
+  .tl .y,.tl h4,.tl p{grid-column:2}
+  .tl .y{font-size:1.7rem}
+}
+
 </style>
 </head>
 <body>
@@ -315,8 +340,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <p class="rv">A Novva é a maior rede de barbearias premium de Sorocaba. Em seis anos saímos de uma loja aberta no meio da pandemia para três unidades, mais de 40 famílias vivendo do negócio e um modelo construído sobre recorrência, gestão por dados e uma experiência que o cliente volta para viver.</p>
       <div class="hero-kpis rv">
         <div><b data-count="4.2" data-dec="1"><small class="u up">R$</small><span class="n">4,2</span><small class="u">mi</small></b><span>Faturados em 2026</span></div>
-        <div><b data-count="2135"><span class="n">2.135</span></b><span>Atendimentos / mês</span></div>
-        <div><b data-count="85"><span class="n">85</span><small class="u">%</small></b><span>Voltam no mês seguinte</span></div>
+        <div><b data-count="2135"><span class="n">2.135</span></b><span>Atendimentos/mês</span></div>
+        <div><b data-count="85"><span class="n">85</span><small class="u">%</small></b><span>Voltam todo mês</span></div>
       </div>
     </div>
   </div>
@@ -404,9 +429,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div style="width:38.2%;background:var(--areia);color:var(--tinta)">Avulsos, extras e produtos 38%</div>
     </div>
     <div class="mix-legend rv">
-      <div><b>R$ 1,63 mi</b>em assinaturas (jan–out)</div>
-      <div><b>R$ 323 mil</b>em pacotes pré-pagos</div>
-      <div><b>R$ 1,21 mi</b>avulsos, serviços extras e produtos</div>
+      <div><i class="sw" style="background:var(--verde-p)"></i><b>R$ 1,63 mi</b>em assinaturas (jan–out)</div>
+      <div><i class="sw" style="background:var(--salvia)"></i><b>R$ 323 mil</b>em pacotes pré-pagos</div>
+      <div><i class="sw" style="background:var(--areia)"></i><b>R$ 1,21 mi</b>avulsos, serviços extras e produtos</div>
     </div>
 
     <div class="bign rv" style="margin-top:4rem">
@@ -516,7 +541,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="chart-card rv" style="background:rgba(27,25,21,.35);border-color:rgba(245,235,219,.15)">
       <div class="chart-head"><h3>Campolim: faturamento por mês de operação</h3><p>R$ mil · 2026</p></div>
       <div class="ramp" id="ramp">
-        <svg viewBox="0 0 560 300" preserveAspectRatio="none">
+        <svg id="rampsvg" viewBox="0 0 560 300">
           <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2A571" stop-opacity=".45"/><stop offset="1" stop-color="#D2A571" stop-opacity="0"/></linearGradient></defs>
           <g id="rampg"></g>
         </svg>
@@ -540,13 +565,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="sec light" id="jornada">
   <div class="wrap">
     <div class="eyebrow rv">07 · Jornada do cliente</div>
-    <h2 class="sp">Cinco mãos cuidando<br>de <em>um mesmo</em> cliente.</h2>
+    <h2 class="sp">Seis mãos cuidando<br>de <em>um mesmo</em> cliente.</h2>
     <p class="lead rv">Na Novva o barbeiro não trabalha sozinho. Cada etapa tem um profissional dedicado, e a visita foi desenhada para que o cliente saia mais leve do que entrou. É por isso que o ticket sobe e a cadeira não esvazia.</p>
-    <div class="flow rv"><span>Recepção</span><i>→</i><span>Barbeiro</span><i>→</i><span>Lavatório</span><i>→</i><span>Manicure</span><i>→</i><span>Estética</span></div>
+    <div class="flow rv"><span><em>1</em>Manobrista</span><i>→</i><span><em>2</em>Recepção</span><i>→</i><span><em>3</em>Barbeiro</span><i>→</i><span><em>4</em>Lavatório</span><i>→</i><span><em>5</em>Manicure</span><i>→</i><span><em>6</em>Estética</span></div>
 
     <div class="jpin" id="jpin"><div class="journey" id="journey">
       <div class="step rv">
         <div class="n">01</div>
+        <div>
+          <span class="who">Manobrista</span>
+          <h3>A experiência começa antes da porta.</h3>
+          <p>O cliente chega, entrega a chave e entra. Sem procurar vaga e sem pressa: o carro fica com o manobrista e ele já começa o atendimento no ritmo da casa.</p>
+          <div class="facts"><div><b>Na chegada</b><span>o carro fica com a gente</span></div><div><b>Zero</b><span>tempo procurando vaga</span></div></div>
+        </div>
+        <div class="img" style="background-image:url(/images/unidade-santa-rosalia.jpg)"></div>
+      </div>
+      <div class="step rv">
+        <div class="n">02</div>
         <div>
           <span class="who">Recepção</span>
           <h3>O cuidado começa na porta.</h3>
@@ -556,7 +591,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="img" style="background-image:url(/images/unidade-campolim.jpg)"><video data-src="/institucional/vid/recepcao.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="step rv">
-        <div class="n">02</div>
+        <div class="n">03</div>
         <div>
           <span class="who">Barbeiro</span>
           <h3>Corte e barba no centro da experiência.</h3>
@@ -566,7 +601,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="img" style="background-image:url(/institucional/img/poster-corte.jpg)"><video data-src="/videos/corte.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="step rv">
-        <div class="n">03</div>
+        <div class="n">04</div>
         <div>
           <span class="who">Auxiliar de lavatório</span>
           <h3>A pausa que o cliente não encontra em outro lugar.</h3>
@@ -576,7 +611,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="img" style="background-image:url(/institucional/img/poster-lavatorio2.jpg)"><video data-src="/institucional/vid/lavatorio.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="step rv">
-        <div class="n">04</div>
+        <div class="n">05</div>
         <div>
           <span class="who">Manicure</span>
           <h3>Mão e pé, enquanto ele está ali.</h3>
@@ -586,7 +621,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="img" style="background-image:url(/institucional/img/manicure.jpg)"></div>
       </div>
       <div class="step rv">
-        <div class="n">05</div>
+        <div class="n">06</div>
         <div>
           <span class="who">Estética</span>
           <h3>Pele, sobrancelha e acabamento.</h3>
@@ -697,16 +732,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       (cp[i]?'<i class="c-cp" style="height:'+(cp[i]/t*100)+'%"></i>':'')+'</div><span class="x">'+M[i]+'</span></div>';}
   box.innerHTML=h;
 
-  // rampa Campolim
+  // rampa Campolim (redesenha no tamanho real, sem esticar texto)
   var R=[['mai',25.1],['jun',45.1],['jul',100.3],['ago',110.5],['set',116.7],['out',147.0]];
-  var W=560,H=300,pl=10,pr=40,pt=30,pb=30,mx=160,g='',pts=[];
-  R.forEach(function(r,i){var x=pl+i*(W-pl-pr)/(R.length-1),y=H-pb-(r[1]/mx)*(H-pt-pb);pts.push([x,y]);});
-  [50,100,150].forEach(function(v){var y=H-pb-(v/mx)*(H-pt-pb);g+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(245,235,219,.1)"/><text class="tx" x="'+(W-4)+'" y="'+(y-5)+'" text-anchor="end">'+v+'</text>';});
-  var d='M'+pts.map(function(p){return p.join(',')}).join(' L');
-  g+='<path class="ar" d="'+d+' L'+pts[pts.length-1][0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+' Z"/>';
-  g+='<path class="ln" d="'+d+'"/>';
-  pts.forEach(function(p,i){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#D2A571"/><text x="'+p[0]+'" y="'+(p[1]-13)+'" text-anchor="middle" font-weight="700">'+String(R[i][1]).replace('.',',')+'</text><text class="tx" x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle">'+(i+1)+'º mês · '+R[i][0]+'</text>';});
-  document.getElementById('rampg').innerHTML=g;
+  function drawRamp(){
+    var svg=document.getElementById('rampsvg'),box=document.getElementById('ramp');
+    var W=Math.max(280,box.clientWidth||560),small=W<480,H=small?260:300,pl=small?16:10,pr=small?30:40,pt=34,pb=small?40:30,mx=160,g='',pts=[];
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);box.style.height=H+'px';
+    R.forEach(function(r,i){var x=pl+12+i*(W-pl-pr-24)/(R.length-1),y=H-pb-(r[1]/mx)*(H-pt-pb);pts.push([x,y]);});
+    [50,100,150].forEach(function(v){var y=H-pb-(v/mx)*(H-pt-pb);g+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(245,235,219,.1)"/><text class="tx" x="'+(W-2)+'" y="'+(y-5)+'" text-anchor="end">'+v+'</text>';});
+    var d='M'+pts.map(function(p){return p.join(',')}).join(' L');
+    g+='<path class="ar" d="'+d+' L'+pts[pts.length-1][0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+' Z"/><path class="ln" d="'+d+'"/>';
+    pts.forEach(function(p,i){
+      g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#D2A571"/><text x="'+p[0]+'" y="'+(p[1]-13)+'" text-anchor="middle" font-weight="700">'+String(Math.round(R[i][1]))+'</text>';
+      g+=small?'<text class="tx" x="'+p[0]+'" y="'+(H-22)+'" text-anchor="middle">'+(i+1)+'º</text><text class="tx" x="'+p[0]+'" y="'+(H-7)+'" text-anchor="middle">'+R[i][0]+'</text>'
+              :'<text class="tx" x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle">'+(i+1)+'º mês · '+R[i][0]+'</text>';
+    });
+    document.getElementById('rampg').innerHTML=g;
+  }
+  drawRamp();var rw=0;addEventListener('resize',function(){clearTimeout(rw);rw=setTimeout(drawRamp,150);});
 
   // anéis
   var C=2*Math.PI*52;
