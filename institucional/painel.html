@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitas ao Institucional · Novva</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1B1915">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--creme:#F5EBDB;--verde:#6A764E;--salvia:#929B72;--carvalho:#D2A571;--noite:#1B1915;--noite2:#24211C;--linha:rgba(245,235,219,.12);--c70:rgba(245,235,219,.72);--c50:rgba(245,235,219,.5);--fd:"Archivo",sans-serif;--fq:"Quicksand",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+.grid2>*{min-width:0}
+body{font-family:var(--fq);background:var(--noite);color:var(--creme);-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--linha);position:sticky;top:0;background:rgba(27,25,21,.9);backdrop-filter:blur(12px);z-index:1000}
+header img{height:40px;width:auto}
+header .t{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c50);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--c70)}
+.live i{width:8px;height:8px;border-radius:50%;background:#7fbf6a;box-shadow:0 0 0 0 rgba(127,191,106,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(127,191,106,0)}100%{box-shadow:0 0 0 0 rgba(127,191,106,0)}}
+h1{font-family:var(--fd);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.8rem);letter-spacing:-.02em;margin:2.2rem 0 .4rem}
+.sub{color:var(--c70);font-size:.95rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.6rem 0}
+.filters button{background:none;border:1px solid var(--linha);color:var(--c70);padding:.5rem 1rem;border-radius:999px;font-family:var(--fq);font-weight:600;font-size:.82rem;cursor:pointer}
+.filters button.on{background:var(--creme);color:var(--noite);border-color:var(--creme)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.kpis div{padding:1.3rem 1.2rem;border-right:1px solid var(--linha)}
+.kpis div:last-child{border-right:none}
+.kpis b{display:flex;align-items:baseline;gap:.2rem;font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.02em;white-space:nowrap}
+.kpis b small{font-size:.45em;font-weight:600;opacity:.7}
+.kpis span{display:block;margin-top:.4rem;font-size:.8rem;color:var(--c50)}
+.kpis .hot b{color:#9fd18c}
+#map{height:min(62vh,560px);border-radius:6px;margin-top:1.4rem;border:1px solid var(--linha);background:#15130f}
+.leaflet-container{font-family:var(--fq)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--noite2);color:var(--creme);border:1px solid var(--linha)}
+.leaflet-popup-content{margin:.9rem 1rem;font-size:.85rem;line-height:1.5}
+.leaflet-popup-content b{font-family:var(--fd);font-size:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1.6fr;gap:1.4rem;margin:1.4rem 0 3rem}
+.card{background:var(--noite2);border:1px solid var(--linha);border-radius:6px;padding:1.3rem}
+.card h3{font-family:var(--fd);font-weight:700;font-size:1.05rem;margin-bottom:1rem}
+.cities .row{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;padding:.6rem 0;border-top:1px solid var(--linha);font-size:.9rem}
+.cities .row:first-of-type{border-top:none}
+.cities .bar{grid-column:1/-1;height:4px;background:var(--linha);border-radius:2px;overflow:hidden}
+.cities .bar i{display:block;height:100%;background:var(--carvalho)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c50);font-weight:600;padding:.4rem .5rem .7rem}
+td{padding:.7rem .5rem;border-top:1px solid var(--linha);vertical-align:middle;white-space:nowrap}
+td.city{white-space:normal}
+.roll{display:inline-block;width:70px;height:5px;background:var(--linha);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:.4rem}
+.roll i{display:block;height:100%;background:var(--salvia)}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;background:rgba(127,191,106,.15);color:#9fd18c;margin-left:.4rem}
+.empty{color:var(--c50);font-size:.9rem;padding:1.5rem 0;text-align:center}
+.scroll{max-height:560px;overflow:auto}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.login form{width:min(380px,100%);text-align:center}
+.login img{height:60px;margin:0 auto 2rem}
+.login input{width:100%;padding:1rem 1.1rem;border-radius:6px;border:1px solid var(--linha);background:var(--noite2);color:var(--creme);font-family:var(--fq);font-size:1rem;margin:1.2rem 0 .8rem}
+.login button{width:100%;padding:1rem;border:none;border-radius:6px;background:var(--carvalho);color:var(--noite);font-family:var(--fd);font-weight:800;font-size:.95rem;letter-spacing:.05em;cursor:pointer}
+.login .err{color:#e58f7b;font-size:.85rem;min-height:1.2em}
+.note{font-size:.78rem;color:var(--c50);margin:-1.6rem 0 3rem}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis div{border-bottom:1px solid var(--linha)}.kpis div:nth-child(2n){border-right:none}.kpis div:last-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}
+  td:nth-child(3),th:nth-child(3){display:none}
+  header .t{display:none}
+  table{font-size:.8rem}td,th{padding-left:.3rem;padding-right:.3rem}
+  .roll{width:40px}
+  td:nth-child(1){white-space:normal}
+  .tag{display:block;width:max-content;margin:.25rem 0 0}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <form id="f">
+    <img src="/institucional/img/logo-creme.png" alt="Novva Barbearia">
+    <div class="sub">Visitas ao Institucional</div>
+    <input type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password" required>
+    <div class="err" id="err"></div>
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <img src="/institucional/img/logo-creme.png" alt="Novva Barbearia">
+    <div class="t">Visitas ao Institucional</div>
+    <div class="live"><i></i><span id="upd">ao vivo</span></div>
+  </header>
+  <div class="wrap">
+    <h1>Quem está abrindo o institucional</h1>
+    <p class="sub">novvabarbearia.com.br/institucional · cidade aproximada de cada visita, tempo de leitura e até onde rolou</p>
+    <div class="filters" id="filters">
+      <button data-d="0">Hoje</button><button data-d="7">7 dias</button><button data-d="30">30 dias</button><button data-d="-1" class="on">Tudo</button>
+    </div>
+    <div class="kpis">
+      <div><b id="k1">0</b><span>visitas</span></div>
+      <div><b id="k2">0</b><span>cidades diferentes</span></div>
+      <div><b id="k3">0:00</b><span>tempo médio de leitura</span></div>
+      <div><b id="k4">0<small>%</small></b><span>chegaram ao fim da página</span></div>
+      <div class="hot"><b id="k5">0</b><span>lendo agora</span></div>
+    </div>
+    <div id="map"></div>
+    <div class="grid2">
+      <div class="card cities"><h3>Por cidade</h3><div id="cities"></div></div>
+      <div class="card"><h3>Últimas visitas</h3><div class="scroll"><table><thead><tr><th>Quando</th><th>Cidade</th><th>Aparelho</th><th>Leitura</th><th>Rolou</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    </div>
+    <p class="note">A localização vem da rede de internet de quem abriu: indica a cidade, nem sempre exata (alguns provedores aparecem em São Paulo ou na cidade da operadora). Visitas de pré-visualização do WhatsApp e de robôs não são contadas. Para não contar suas próprias visitas, abra uma vez o institucional com <b>?eu=1</b> no final do link em cada aparelho seu.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  var senha=sessionStorage.getItem('novva_painel')||'',dados=[],dias=-1,map,layer,timer;
+  var TZ='America/Sao_Paulo';
+  function $(i){return document.getElementById(i)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function mmss(s){s=Math.round(s||0);var m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')}
+  function quando(d){var dt=new Date(d),now=new Date(),diff=(now-dt)/1000;
+    if(diff<60)return 'agora';if(diff<3600)return 'há '+Math.round(diff/60)+' min';
+    return dt.toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  function lugar(v){return v.cidade?(v.cidade+(v.estado?' · '+v.estado:'')+(v.pais&&v.pais!=='BR'?' · '+v.pais:'')):'Local não identificado'}
+
+  async function carregar(){
+    var r=await fetch('/api/painel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:senha})});
+    if(r.status===401){sessionStorage.removeItem('novva_painel');throw new Error('senha')}
+    var j=await r.json();dados=j.visitas||[];
+    $('upd').textContent='atualizado '+new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+    render();
+  }
+  function filtrados(){if(dias<0)return dados;var lim=new Date();
+    if(dias===0){var hoje=new Date().toLocaleDateString('pt-BR',{timeZone:TZ});return dados.filter(function(v){return new Date(v.criado_em).toLocaleDateString('pt-BR',{timeZone:TZ})===hoje})}
+    lim.setDate(lim.getDate()-dias);return dados.filter(function(v){return new Date(v.criado_em)>=lim})}
+  function render(){
+    var v=filtrados(),n=v.length;
+    var cid={};v.forEach(function(x){var k=lugar(x);if(!cid[k])cid[k]={n:0,t:0,lat:x.lat,lon:x.lon,ult:x.criado_em,nome:k};var c=cid[k];c.n++;c.t+=x.tempo_seg||0;if(x.criado_em>c.ult)c.ult=x.criado_em;});
+    var lista=Object.values(cid).sort(function(a,b){return b.n-a.n});
+    var tm=n?v.reduce(function(a,x){return a+(x.tempo_seg||0)},0)/n:0;
+    var fim=n?Math.round(v.filter(function(x){return x.rolagem_pct>=90}).length/n*100):0;
+    var agora=dados.filter(function(x){return (Date.now()-new Date(x.atualizado_em))<60000}).length;
+    $('k1').textContent=n.toLocaleString('pt-BR');$('k2').textContent=lista.filter(function(c){return c.nome!=='Local não identificado'}).length;
+    $('k3').textContent=mmss(tm);$('k4').innerHTML=fim+'<small>%</small>';$('k5').textContent=agora;
+    // cidades
+    var mx=lista.length?lista[0].n:1;
+    $('cities').innerHTML=lista.length?lista.slice(0,15).map(function(c){return '<div class="row"><span>'+esc(c.nome)+'</span><b>'+c.n+'</b><div class="bar"><i style="width:'+(c.n/mx*100)+'%"></i></div></div>'}).join(''):'<div class="empty">Nenhuma visita ainda neste período.</div>';
+    // tabela
+    $('rows').innerHTML=v.length?v.slice(0,300).map(function(x){var live=(Date.now()-new Date(x.atualizado_em))<60000;
+      return '<tr><td>'+quando(x.criado_em)+(live?'<span class="tag">lendo</span>':'')+'</td><td class="city">'+esc(lugar(x))+'</td><td>'+esc(x.dispositivo||'')+' · '+esc(x.sistema||'')+'</td><td>'+mmss(x.tempo_seg)+'</td><td><span class="roll"><i style="width:'+(x.rolagem_pct||0)+'%"></i></span>'+(x.rolagem_pct||0)+'%</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">Nenhuma visita ainda neste período.</td></tr>';
+    // mapa
+    if(!map){map=L.map('map',{scrollWheelZoom:false,attributionControl:true}).setView([-22.9,-47.3],6);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:18}).addTo(map);layer=L.layerGroup().addTo(map);}
+    layer.clearLayers();var pts=[];
+    lista.forEach(function(c){if(c.lat==null||c.lon==null)return;pts.push([c.lat,c.lon]);
+      var r=8+Math.sqrt(c.n)*6;
+      L.circleMarker([c.lat,c.lon],{radius:r,color:'#D2A571',weight:2,fillColor:'#D2A571',fillOpacity:.35}).addTo(layer)
+        .bindPopup('<b>'+esc(c.nome)+'</b><br>'+c.n+(c.n>1?' visitas':' visita')+'<br>Leitura média '+mmss(c.t/c.n)+'<br>Último acesso: '+quando(c.ult));
+      if(c.n>1)L.marker([c.lat,c.lon],{icon:L.divIcon({className:'',html:'<div style="font:800 12px Archivo,sans-serif;color:#1B1915;transform:translate(-50%,-50%);width:max-content">'+c.n+'</div>'}),interactive:false}).addTo(layer);});
+    if(pts.length===1)map.setView(pts[0],9);else if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:9});
+  }
+  function iniciar(){ $('login').hidden=true;$('app').hidden=false;
+    carregar().then(function(){clearInterval(timer);timer=setInterval(function(){carregar().catch(sair)},30000);setTimeout(function(){map&&map.invalidateSize()},100)}).catch(sair);}
+  function sair(e){$('app').hidden=true;$('login').hidden=false;if(e&&e.message==='senha')$('err').textContent='Senha incorreta.';}
+  $('f').addEventListener('submit',function(e){e.preventDefault();senha=$('senha').value.trim();$('err').textContent='';sessionStorage.setItem('novva_painel',senha);iniciar();});
+  $('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    [].forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');dias=+b.dataset.d;render();});
+  if(senha)iniciar();
+})();
+</script>
+</body>
+</html>
