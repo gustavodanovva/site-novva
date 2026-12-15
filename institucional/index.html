@@ -7,7 +7,7 @@
 <meta name="description" content="Novva Barbearia: rede de barbearias premium em Sorocaba. Números, recorrência, jornada do cliente e trajetória.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta property="og:title" content="Novva Barbearia — Apresentação Institucional">
-<meta property="og:description" content="Uma rede de barbearias premium estruturada, recorrente e em expansão. Seis anos, três unidades, R$ 4,2 milhões faturados em 2026.">
+<meta property="og:description" content="Uma rede de barbearias premium estruturada, recorrente e em expansão. Seis anos, três unidades, R$ 4,2 milhões faturados em 2026 e faturamento mensal dobrado em um ano.">
 <meta property="og:image" content="https://www.novvabarbearia.com.br/images/unidade-santa-rosalia.jpg">
 <meta name="theme-color" content="#211E1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,6 +288,30 @@ h2 em,h1 em,.it{font-family:var(--fs);font-style:italic;font-weight:300;letter-s
 footer{padding:2rem 0;border-top:1px solid var(--linha);font-size:.78rem;color:var(--creme-50)}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media print{.nav,.scroll-hint,.marquee{display:none}.js .rv{opacity:1;transform:none}.js .bars .col,.js .stack .pile{transform:none}section{break-inside:avoid}}
+/* 2025 x 2026 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(1rem,3vw,2.5rem);margin-top:3rem;padding:2rem clamp(1rem,3vw,2.5rem);border:1px solid var(--linha);border-radius:4px;background:var(--noite-2)}
+.vs .vs-t{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--creme-50);margin-bottom:.6rem;font-weight:600}
+.vs .vs-a .num{color:var(--cimento-c)}
+.vs .vs-b{text-align:right}.vs .vs-b .num{justify-content:flex-end;color:var(--carvalho);font-size:clamp(2.6rem,5.5vw,4.6rem)}
+.vs .vs-x span{display:flex;align-items:center;justify-content:center;width:clamp(76px,9vw,110px);aspect-ratio:1;border-radius:50%;background:var(--carvalho);color:var(--noite);font-family:var(--fd);font-weight:800;font-size:clamp(1.2rem,2vw,1.7rem)}
+.pairs{display:flex;align-items:flex-end;gap:clamp(.25rem,1vw,.9rem);height:340px;border-bottom:1px solid var(--linha);position:relative;margin-top:1rem}
+.pairs .g{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative}
+.pairs .b{width:42%;max-width:26px;height:var(--h);border-radius:2px 2px 0 0;transform-origin:bottom;transition:transform 1.2s var(--ease)}
+.js .pairs:not(.in) .b{transform:scaleY(0)}
+.pairs .b25{background:var(--cimento)}
+.pairs .b26{background:var(--carvalho)}
+.pairs .b26.proj{background:repeating-linear-gradient(45deg,var(--carvalho) 0 4px,rgba(210,165,113,.25) 4px 7px);border:1px solid var(--carvalho)}
+.pairs .b26.nd{background:none;border:1px dashed var(--linha)}
+.pairs .mx{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--fd);font-weight:800;font-size:.78rem;white-space:nowrap;color:var(--creme-50)}
+.pairs .mx.hi{color:var(--carvalho);font-size:.9rem}
+.pairs .x{position:absolute;bottom:-1.7rem;left:50%;transform:translateX(-50%);font-size:.74rem;color:var(--creme-50);font-weight:600;text-transform:none}
+@media(max-width:700px){
+  .vs{grid-template-columns:1fr;text-align:center}.vs .vs-b{text-align:center}.vs .num,.vs .vs-b .num{justify-content:center}
+  .pairs{height:260px;gap:2px}.pairs .b{width:46%}
+  .pairs .mx{font-size:.6rem}.pairs .mx:not(.hi){display:none}.pairs .mx.hi{font-size:.62rem}
+  .pairs .x{font-size:.6rem}
+}
+
 /* AJUSTES MOBILE */
 .mix-legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.4rem;vertical-align:1px}
 .flow em{font-style:normal;font-weight:800;color:var(--verde);margin-right:.5rem}
@@ -337,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="eyebrow rv">Apresentação institucional · Dezembro 2026</div>
     <h1 class="rv sp">Uma rede.<br><span class="it">Não</span> uma barbearia.</h1>
     <div class="hero-sub">
-      <p class="rv">A Novva é a maior rede de barbearias premium de Sorocaba. Em seis anos saímos de uma loja aberta no meio da pandemia para três unidades, mais de 40 famílias vivendo do negócio e um modelo construído sobre recorrência, gestão por dados e uma experiência que o cliente volta para viver.</p>
+      <p class="rv">A Novva é a maior rede de barbearias premium de Sorocaba, e em um ano dobrou o faturamento mensal. Em seis anos saímos de uma loja aberta no meio da pandemia para três unidades, mais de 40 famílias vivendo do negócio e um modelo construído sobre recorrência, gestão por dados e uma experiência que o cliente volta para viver.</p>
       <div class="hero-kpis rv">
         <div><b data-count="4.2" data-dec="1"><small class="u up">R$</small><span class="n">4,2</span><small class="u">mi</small></b><span>Faturados em 2026</span></div>
         <div><b data-count="2135"><span class="n">2.135</span></b><span>Atendimentos/mês</span></div>
@@ -349,8 +373,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 4,2 mi em 2026</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>85% de retorno</span><span>Você merece se cuidar mais</span>
-  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 4,2 mi em 2026</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>85% de retorno</span><span>Você merece se cuidar mais</span>
+  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 4,2 mi em 2026</span><span>Faturamento mensal 2x em um ano</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>85% de retorno</span><span>Você merece se cuidar mais</span>
+  <span>3 unidades</span><span>6 anos</span><span>+40 famílias</span><span>R$ 4,2 mi em 2026</span><span>Faturamento mensal 2x em um ano</span><span>53.529 serviços no ano</span><span>52% da receita em assinatura</span><span>85% de retorno</span><span>Você merece se cuidar mais</span>
 </div></div>
 
 <!-- NÚMEROS -->
@@ -378,7 +402,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="bar mid" style="--h:58.8%"><span class="v">2,47 mi</span><div class="col"></div><span class="x">2025</span></div>
         <div class="bar hl" style="--h:99%"><span class="v">4,2 mi</span><div class="col"></div><span class="x">2026*</span></div>
       </div>
-      <div class="legend"><span><i style="background:var(--cimento)"></i>1 unidade</span><span><i style="background:var(--salvia)"></i>2 unidades</span><span><i style="background:var(--carvalho)"></i>3 unidades</span></div>
+      <div class="legend"><span><i style="background:var(--salvia)"></i>Faturamento anual</span><span><i style="background:var(--carvalho)"></i>2026 · até 15/12</span></div>
       <p class="note">*2020: operação de 24/08 a 31/12. 2026: faturamento até 15/12; a segunda quinzena de dezembro ainda não entra na conta.</p>
     </div>
   </div>
@@ -394,17 +418,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- 2025 → 2026 -->
+<section class="sec" id="dobro">
+  <div class="wrap">
+    <div class="eyebrow rv">02 · 2025 → 2026</div>
+    <h2 class="sp">Em um ano, o faturamento<br>mensal <em>dobrou.</em></h2>
+    <p class="lead rv">Outubro de 2025 fechou em R$ 208 mil. Outubro de 2026, em R$ 434 mil. Agosto já tinha dobrado, e dezembro está projetado em R$ 525 mil, o dobro dos R$ 255 mil de dezembro de 2025. No acumulado, 2026 passou de R$ 4,2 milhões antes de fechar o ano: 70% acima de 2025 inteiro.</p>
+
+    <div class="vs rv">
+      <div class="vs-a"><span class="vs-t">Outubro 2025</span><span class="num"><small class="u up">R$</small><span class="n">208</span><small class="u">mil</small></span></div>
+      <div class="vs-x"><span>×2,1</span></div>
+      <div class="vs-b"><span class="vs-t">Outubro 2026</span><span class="num" data-count="434"><small class="u up">R$</small><span class="n">434</span><small class="u">mil</small></span></div>
+    </div>
+
+    <div class="bign rv">
+      <div><span class="num"><span class="n">2,1</span><small class="u">x</small></span><span class="lbl">outubro/26 contra outubro/25</span></div>
+      <div><span class="num"><span class="n">2,1</span><small class="u">x</small></span><span class="lbl">agosto/26 contra agosto/25</span></div>
+      <div><span class="num"><span class="n">2,1</span><small class="u">x</small></span><span class="lbl">dezembro/26 projetado contra dezembro/25</span></div>
+      <div><span class="num" data-count="70"><span class="n" data-p="+">+70</span><small class="u">%</small></span><span class="lbl">no ano, com dezembro ainda em andamento</span></div>
+    </div>
+
+    <div class="chart-card rv" style="margin-top:3.5rem">
+      <div class="chart-head"><h3>Faturamento mensal da rede: 2025 × 2026</h3><p>R$ mil</p></div>
+      <div class="pairs" id="pairs"></div>
+      <div class="legend"><span><i style="background:var(--cimento)"></i>2025</span><span><i style="background:var(--carvalho)"></i>2026</span><span><i style="background:repeating-linear-gradient(45deg,var(--carvalho) 0 4px,transparent 4px 7px);border:1px solid var(--carvalho)"></i>Dezembro/26: projeção</span><span style="color:var(--carvalho);font-weight:700">2,0x+ = mês que dobrou</span></div>
+      <p class="note">Novembro/26 ainda em fechamento no momento desta apresentação.</p>
+    </div>
+  </div>
+</section>
+
 <!-- MENSAL 2026 -->
 <section class="sec light">
   <div class="wrap">
     <div class="two top">
       <div>
-        <div class="eyebrow rv">02 · 2026 mês a mês</div>
-        <h2 class="rv">A rede <em>dobrou</em> de tamanho em dez meses.</h2>
-        <p class="lead rv">Janeiro fechou em R$ 218 mil. Outubro, em R$ 434 mil. Dezembro está projetado em R$ 525 mil, 2,4 vezes o primeiro mês do ano. O salto vem de duas frentes: as lojas maduras seguem crescendo e a terceira unidade entrou já operando no nível das outras.</p>
+        <div class="eyebrow rv">03 · De onde veio o dobro</div>
+        <h2 class="rv">Mesmas lojas crescendo,<br>uma <em>nova</em> somando.</h2>
+        <p class="lead rv">O dobro não veio só da loja nova. Nas mesmas duas lojas, outubro/26 fez R$ 287 mil contra R$ 208 mil em outubro/25: +38%. A Boa Vista cresceu 53% e a Santa Rosália 28%. Em cima disso, o Campolim, aberto em maio, somou mais R$ 147 mil no mês.</p>
         <div class="bign rv" style="grid-template-columns:1fr 1fr">
-          <div><span class="num" data-count="316"><small class="u up">R$</small><span class="n">316</span><small class="u">mil</small></span><span class="lbl">média mensal da rede de janeiro a outubro</span></div>
-          <div><span class="num" data-count="443"><small class="u up">R$</small><span class="n">443</span><small class="u">mil</small></span><span class="lbl">maior mês fechado até agora (agosto/2026)</span></div>
+          <div><span class="num" data-count="38"><span class="n" data-p="+">+38</span><small class="u">%</small></span><span class="lbl">mesmas lojas, outubro/26 contra outubro/25</span></div>
+          <div><span class="num" data-count="147"><small class="u up">R$</small><span class="n">147</span><small class="u">mil</small></span><span class="lbl">somados pelo Campolim em outubro, seis meses após abrir</span></div>
         </div>
       </div>
       <div class="chart-card rv">
@@ -419,7 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <!-- RECORRÊNCIA -->
 <section class="sec light" id="recorrencia" style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow rv">03 · Recorrência</div>
+    <div class="eyebrow rv">04 · Recorrência</div>
     <h2 class="sp">Mais da metade do caixa<br>chega <em>antes</em> do cliente.</h2>
     <p class="lead rv">O cliente Novva não aparece quando lembra: ele é assinante. 52% de tudo o que a rede fatura vem do clube de assinaturas. Somando pacotes pré-pagos, 62% da receita é recorrente ou antecipada. É isso que dá previsibilidade para crescer.</p>
 
@@ -452,7 +505,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <!-- FIDELIZAÇÃO -->
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv">04 · Fidelização</div>
+    <div class="eyebrow rv">05 · Fidelização</div>
     <h2 class="sp">Quem vem, <em>volta.</em></h2>
     <p class="lead rv">Medimos todo mês quantos clientes do mês anterior voltaram, por unidade e por profissional. Em 2026, 85% dos clientes de um mês voltam no mês seguinte. É o tipo de público que gera fluxo constante, não picos de inauguração.</p>
     <div class="ring-solo rv">
@@ -471,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <!-- FLUXO -->
 <section class="sec" id="fluxo" style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow rv">05 · Fluxo de pessoas</div>
+    <div class="eyebrow rv">06 · Fluxo de pessoas</div>
     <h2 class="rv">Mais de <em>2 mil</em> homens por mês<br>atravessam nossas portas.</h2>
     <p class="lead rv">E não entram para ficar dez minutos. Cada visita reúne, em média, mais de três serviços. São clientes que voltam todo mês, com hora marcada, e passam um bom tempo dentro da loja.</p>
     <div class="bign rv">
@@ -533,7 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="sec green">
   <div class="wrap two">
     <div>
-      <div class="eyebrow rv" style="color:var(--areia)">06 · Modelo replicável</div>
+      <div class="eyebrow rv" style="color:var(--areia)">07 · Modelo replicável</div>
       <h2 class="sp">Uma loja nova<br>que nasce <em>madura.</em></h2>
       <p class="big-quote rv">O Campolim passou de <b>R$ 100 mil</b> no terceiro mês e chegou a <b>R$ 147 mil</b> no sexto, já à frente da Boa Vista.</p>
       <p class="lead rv" style="margin-top:1.6rem">Não foi sorte de ponto. A abertura levou junto o modelo inteiro: clube de assinaturas desde o primeiro dia, equipe formada pela cultura da casa, gestão por indicadores e a mesma jornada de atendimento. É esse pacote que viaja para cada nova unidade.</p>
@@ -564,7 +617,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <!-- JORNADA -->
 <section class="sec light" id="jornada">
   <div class="wrap">
-    <div class="eyebrow rv">07 · Jornada do cliente</div>
+    <div class="eyebrow rv">08 · Jornada do cliente</div>
     <h2 class="sp">Seis mãos cuidando<br>de <em>um mesmo</em> cliente.</h2>
     <p class="lead rv">Na Novva o barbeiro não trabalha sozinho. Cada etapa tem um profissional dedicado, e a visita foi desenhada para que o cliente saia mais leve do que entrou. É por isso que o ticket sobe e a cadeira não esvazia.</p>
     <div class="flow rv"><span><em>1</em>Manobrista</span><i>→</i><span><em>2</em>Recepção</span><i>→</i><span><em>3</em>Barbeiro</span><i>→</i><span><em>4</em>Lavatório</span><i>→</i><span><em>5</em>Manicure</span><i>→</i><span><em>6</em>Estética</span></div>
@@ -639,7 +692,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="wrap">
     <div class="two">
       <div>
-        <div class="eyebrow rv">08 · De onde viemos</div>
+        <div class="eyebrow rv">09 · De onde viemos</div>
         <h2 class="sp">Nasceu na pandemia.<br>Com as <em>próprias mãos.</em></h2>
         <p class="lead rv">A Novva abriu em 24 de agosto de 2020, numa segunda-feira fria, no meio de uma pandemia. O dinheiro veio de empréstimos e cartão de crédito. Faltou recurso para a obra, e a família e os amigos dormiram quatro dias no canteiro para entregar a loja a tempo. Para muita gente parecia loucura. Para quem estava ali, era só o começo.</p>
       </div>
@@ -662,7 +715,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <!-- VALORES -->
 <section class="sec green">
   <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--areia)">09 · Cultura</div>
+    <div class="eyebrow rv" style="color:var(--areia)">10 · Cultura</div>
     <h2 class="rv">Cuidamos juntos,<br><em>crescemos juntos.</em></h2>
     <p class="lead rv">Nossa missão é quebrar o paradigma de que o homem não se cuida com frequência. Quatro valores guiam como contratamos, avaliamos e promovemos.</p>
     <div class="vals rv">
@@ -678,7 +731,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="sec people">
   <div class="mosaic" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="eyebrow rv">10 · Estrutura</div>
+    <div class="eyebrow rv">11 · Estrutura</div>
     <h2 class="sp">Mais de <em>40 famílias</em><br>vivem da Novva.</h2>
     <p class="lead rv">Por trás de cada loja existe uma operação de rede: liderança por unidade, área administrativa central e um sistema de gestão próprio, desenvolvido internamente, que acompanha cada indicador em tempo real.</p>
     <div class="struct rv">
@@ -732,6 +785,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       (cp[i]?'<i class="c-cp" style="height:'+(cp[i]/t*100)+'%"></i>':'')+'</div><span class="x">'+M[i]+'</span></div>';}
   box.innerHTML=h;
 
+  // 2025 x 2026
+  (function(){var M=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    var a=[204.1,191.8,194.0,189.0,196.2,192.4,215.1,212.4,205.5,208.2,208.9,255.3];
+    var b=[218.6,255.2,256.9,239.1,271.6,289.5,379.9,442.8,374.6,434.2,null,525];
+    var mx=560,h='';
+    for(var i=0;i<12;i++){var r=b[i]?b[i]/a[i]:0,top=Math.max(a[i],b[i]||0)/mx*100;
+      h+='<div class="g"><i class="b b25" style="--h:'+(a[i]/mx*100)+'%" title="'+M[i].toLowerCase()+'/25: R$ '+Math.round(a[i])+' mil"></i>'+
+        (b[i]?'<i class="b b26'+(i==11?' proj':'')+'" style="--h:'+(b[i]/mx*100)+'%" title="'+M[i].toLowerCase()+'/26: R$ '+Math.round(b[i])+' mil"></i>':'<i class="b b26 nd" style="--h:'+(a[i]/mx*100)+'%"></i>')+
+        (b[i]?'<span class="mx'+(r>=2?' hi':'')+'" style="bottom:calc('+top+'% + 6px)">'+r.toFixed(1).replace('.',',')+'x</span>':'')+
+        '<span class="x">'+M[i]+'</span></div>';}
+    document.getElementById('pairs').innerHTML=h;})();
+
   // rampa Campolim (redesenha no tamanho real, sem esticar texto)
   var R=[['mai',25.1],['jun',45.1],['jul',100.3],['ago',110.5],['set',116.7],['out',147.0]];
   function drawRamp(){
@@ -767,7 +832,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     if(el.matches('[data-count]'))count(el);
     el.querySelectorAll&&el.querySelectorAll('.fg').forEach(function(c){c.style.strokeDashoffset=C*(1-parseFloat(c.dataset.p));});
     io.unobserve(el);});},{threshold:.18});
-  document.querySelectorAll('.rv,.bars,.stack,.ramp').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.rv,.bars,.stack,.ramp,.pairs').forEach(function(el){io.observe(el);});
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
