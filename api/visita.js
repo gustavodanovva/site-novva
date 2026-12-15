@@ -20,6 +20,12 @@ async function body(req) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const ua = req.headers['user-agent'] || '';
+  if (req.method === 'GET' && req.query && req.query.diag === '1') {
+    const h = req.headers;
+    const t = await rpc('inst_atualizar', { p_sessao: '00000000-0000-4000-8000-000000000000', p_tempo: 0, p_rolagem: 0 });
+    return res.status(200).json({ robo: BOT.test(ua), cidade: dec(h['x-vercel-ip-city']), estado: h['x-vercel-ip-country-region'] || null,
+      pais: h['x-vercel-ip-country'] || null, lat: h['x-vercel-ip-latitude'] || null, banco: t.status });
+  }
   if (BOT.test(ua)) return res.status(204).end();
   const b = req.method === 'POST' ? await body(req) : (req.query || {});
   const sessao = String(b.s || '');
